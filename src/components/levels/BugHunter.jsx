@@ -53,14 +53,14 @@ export const BugHunter = ({ level, onBackToMap }) => {
     <div className="game-container" style={{ maxWidth: '1000px', paddingBottom: '60px' }}>
       
       {/* Top Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <span style={{ fontSize: '0.8rem', color: '#ff3366', fontWeight: 800 }}>WORLD 4 • BUG HUNTER 0{level.number}</span>
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>{level.title}</h2>
+          <span style={{ fontSize: '0.8rem', color: '#E11D48', fontWeight: 800 }}>WORLD 4 • BUG HUNTER 0{level.number}</span>
+          <h2 style={{ fontSize: '1.8rem', color: '#0F172A' }}>{level.title}</h2>
         </div>
 
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 16px', color: '#ffd700' }}>
+          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 16px', color: '#D97706' }}>
             <Lightbulb size={16} />
             <span>Hint</span>
           </button>
@@ -72,11 +72,11 @@ export const BugHunter = ({ level, onBackToMap }) => {
 
       {/* Radar HUD Banner */}
       <div 
-        className="glass-panel" 
+        className="glass-panel-dark" 
         style={{
           padding: '16px 20px',
           borderRadius: '20px',
-          border: scanStatus === 'clean' ? '2px solid #10b981' : '2px solid #ff3366',
+          border: scanStatus === 'clean' ? '2px solid #10B981' : '2px solid #FF3366',
           boxShadow: scanStatus === 'clean' ? '0 0 25px rgba(16, 185, 129, 0.4)' : '0 0 25px rgba(255, 51, 102, 0.35)',
           display: 'flex',
           alignItems: 'center',
@@ -95,16 +95,17 @@ export const BugHunter = ({ level, onBackToMap }) => {
           background: scanStatus === 'clean' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 51, 102, 0.2)',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center'
+          justifyContent: 'center',
+          flexShrink: 0
         }}>
-          {scanStatus === 'clean' ? <Check size={24} color="#10b981" /> : <Bug size={24} color="#ff3366" />}
+          {scanStatus === 'clean' ? <Check size={24} color="#10B981" /> : <Bug size={24} color="#FF3366" />}
         </div>
 
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: '0.75rem', color: scanStatus === 'clean' ? '#10b981' : '#ff3366', fontWeight: 800 }}>
+          <div style={{ fontSize: '0.75rem', color: scanStatus === 'clean' ? '#10B981' : '#FF3366', fontWeight: 800 }}>
             {scanStatus === 'clean' ? 'MAINFRAME STATUS: CLEAN' : 'RADAR THREAT DETECTED'}
           </div>
-          <div style={{ fontSize: '0.95rem', color: '#f8fafc', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.95rem', color: '#F8FAFC', fontWeight: 600 }}>
             {statusMessage}
           </div>
         </div>
@@ -113,35 +114,36 @@ export const BugHunter = ({ level, onBackToMap }) => {
           onClick={() => setUserCode(level.brokenCode)}
           style={{
             background: 'rgba(255, 255, 255, 0.08)',
-            border: '1px solid var(--border-glass)',
-            color: 'var(--text-muted)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            color: '#CBD5E1',
             padding: '6px 12px',
             borderRadius: '10px',
             cursor: 'pointer',
             fontSize: '0.8rem',
             display: 'flex',
             alignItems: 'center',
-            gap: '4px'
+            gap: '4px',
+            flexShrink: 0
           }}
         >
           <RotateCcw size={14} />
-          <span>Reset Code</span>
+          <span>Reset</span>
         </button>
       </div>
 
       {/* Code Editor & Diagnostic View */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px', marginBottom: '24px' }}>
         
         {/* Editor */}
-        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px' }}>
+        <div className="glass-panel-dark" style={{ padding: '20px', borderRadius: '20px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Code2 size={18} color="#ff3366" />
-              <span style={{ fontFamily: 'var(--font-game)', fontSize: '1rem', color: '#ff3366' }}>
+              <Code2 size={18} color="#FF3366" />
+              <span style={{ fontFamily: 'var(--font-game)', fontSize: '1rem', color: '#FF3366' }}>
                 Fix The Bug Below:
               </span>
             </div>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '0.75rem', color: '#94A3B8', textTransform: 'uppercase' }}>
               {level.codeType}
             </span>
           </div>
@@ -157,7 +159,7 @@ export const BugHunter = ({ level, onBackToMap }) => {
           <button
             onClick={handleScanAndRun}
             className="btn-game-primary"
-            style={{ width: '100%', justifyContent: 'center', background: 'linear-gradient(135deg, #ff3366, #e11d48)' }}
+            style={{ width: '100%', justifyContent: 'center', background: 'linear-gradient(135deg, #FF3366, #E11D48)' }}
           >
             <Radar size={18} />
             <span>SCAN & TEST FIX 🔍</span>
@@ -165,8 +167,8 @@ export const BugHunter = ({ level, onBackToMap }) => {
         </div>
 
         {/* Live Preview / Diagnostic Output */}
-        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 800, marginBottom: '10px' }}>
+        <div className="glass-panel-dark" style={{ padding: '20px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: '0.85rem', color: '#94A3B8', fontWeight: 800, marginBottom: '10px' }}>
             DIAGNOSTIC VISUAL RENDERER:
           </div>
 
@@ -174,9 +176,9 @@ export const BugHunter = ({ level, onBackToMap }) => {
             flex: 1,
             background: '#040711',
             borderRadius: '12px',
-            border: '1px solid #1e293b',
+            border: '1px solid #1E293B',
             padding: '16px',
-            color: '#f8fafc',
+            color: '#F8FAFC',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
@@ -187,14 +189,14 @@ export const BugHunter = ({ level, onBackToMap }) => {
             {scanStatus === 'clean' ? (
               <div style={{ animation: 'float 3s ease-in-out infinite' }}>
                 <div style={{ fontSize: '44px', marginBottom: '8px' }}>🚀✨</div>
-                <h4 style={{ color: '#10b981', fontSize: '1.2rem', marginBottom: '4px' }}>Bug Neutralized!</h4>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>The program executes cleanly without errors.</p>
+                <h4 style={{ color: '#10B981', fontSize: '1.2rem', marginBottom: '4px' }}>Bug Neutralized!</h4>
+                <p style={{ fontSize: '0.85rem', color: '#94A3B8' }}>The program executes cleanly without errors.</p>
               </div>
             ) : (
               <div>
                 <div style={{ fontSize: '40px', marginBottom: '8px' }}>🐞⚡</div>
-                <h4 style={{ color: '#ff3366', fontSize: '1.1rem', marginBottom: '4px' }}>System Alert</h4>
-                <p style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
+                <h4 style={{ color: '#FF3366', fontSize: '1.1rem', marginBottom: '4px' }}>System Alert</h4>
+                <p style={{ fontSize: '0.85rem', color: '#94A3B8' }}>
                   {level.mascotTip}
                 </p>
               </div>

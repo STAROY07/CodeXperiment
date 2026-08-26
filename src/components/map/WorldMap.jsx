@@ -43,13 +43,13 @@ export const WorldMap = ({ onSelectLevel }) => {
 
   const getWorldIcon = (iconName, color) => {
     switch (iconName) {
-      case 'Atom': return <Atom size={24} color={color} />;
-      case 'Palette': return <Palette size={24} color={color} />;
-      case 'Zap': return <Zap size={24} color={color} />;
-      case 'Bug': return <Bug size={24} color={color} />;
-      case 'Layout': return <Layout size={24} color={color} />;
-      case 'Crown': return <Crown size={24} color={color} />;
-      default: return <Sparkles size={24} color={color} />;
+      case 'Atom': return <Atom size={22} color={color} />;
+      case 'Palette': return <Palette size={22} color={color} />;
+      case 'Zap': return <Zap size={22} color={color} />;
+      case 'Bug': return <Bug size={22} color={color} />;
+      case 'Layout': return <Layout size={22} color={color} />;
+      case 'Crown': return <Crown size={22} color={color} />;
+      default: return <Sparkles size={22} color={color} />;
     }
   };
 
@@ -66,8 +66,11 @@ export const WorldMap = ({ onSelectLevel }) => {
         alignItems: 'center',
         gap: '10px',
         overflowX: 'auto',
-        padding: '10px 4px 20px 4px',
-        marginBottom: '10px'
+        WebkitOverflowScrolling: 'touch',
+        padding: '6px 4px 16px 4px',
+        marginBottom: '12px',
+        scrollbarWidth: 'none',
+        msOverflowStyle: 'none'
       }}>
         {WORLDS.map((world) => {
           const isSelected = world.id === selectedWorldId;
@@ -80,42 +83,44 @@ export const WorldMap = ({ onSelectLevel }) => {
               onClick={() => handleWorldSelect(world.id)}
               style={{
                 flex: '0 0 auto',
-                background: isSelected ? `linear-gradient(135deg, ${world.color}33, rgba(15, 23, 42, 0.9))` : 'rgba(15, 23, 42, 0.6)',
-                border: isSelected ? `2px solid ${world.color}` : '1.5px solid var(--border-glass)',
+                background: isSelected ? `linear-gradient(135deg, #0F172A, #080C1A)` : '#FFFFFF',
+                border: isSelected ? `2px solid ${world.color}` : '1.5px solid #E2E8F0',
                 borderRadius: '20px',
-                padding: '10px 18px',
+                padding: '10px 16px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
                 cursor: 'pointer',
-                color: isSelected ? '#ffffff' : 'var(--text-muted)',
-                boxShadow: isSelected ? `0 0 20px ${world.glowColor}` : 'none',
-                transition: 'all 0.25s ease'
+                color: isSelected ? '#FFFFFF' : '#0F172A',
+                boxShadow: isSelected ? `0 8px 20px rgba(0,0,0,0.3), 0 0 15px ${world.glowColor}` : '0 2px 6px rgba(0,0,0,0.04)',
+                transition: 'all 0.2s ease',
+                minHeight: '48px'
               }}
             >
               <div style={{
                 width: '32px',
                 height: '32px',
                 borderRadius: '10px',
-                background: isSelected ? world.color : 'rgba(255, 255, 255, 0.05)',
+                background: isSelected ? world.color : `${world.color}18`,
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center'
+                justifyContent: 'center',
+                flexShrink: 0
               }}>
                 {getWorldIcon(world.icon, isSelected ? '#000000' : world.color)}
               </div>
 
               <div style={{ textAlign: 'left' }}>
-                <div style={{ fontSize: '0.72rem', color: isSelected ? world.color : 'var(--text-muted)', fontWeight: 800 }}>
+                <div style={{ fontSize: '0.7rem', color: isSelected ? world.color : '#64748B', fontWeight: 800 }}>
                   WORLD {world.number}
                 </div>
-                <div style={{ fontFamily: 'var(--font-game)', fontSize: '0.95rem', fontWeight: 700 }}>
+                <div style={{ fontFamily: 'var(--font-game)', fontSize: '0.92rem', fontWeight: 700 }}>
                   {world.title}
                 </div>
               </div>
 
               {allCompletedInWorld && (
-                <CheckCircle2 size={16} color="#10b981" />
+                <CheckCircle2 size={16} color="#10B981" />
               )}
             </button>
           );
@@ -124,16 +129,16 @@ export const WorldMap = ({ onSelectLevel }) => {
 
       {/* Active World Banner */}
       <div 
-        className="glass-panel"
+        className="glass-panel-dark"
         style={{
-          padding: '24px 28px',
-          borderRadius: '28px',
+          padding: '24px',
+          borderRadius: '26px',
           border: `2px solid ${activeWorld.color}`,
-          boxShadow: `0 10px 30px rgba(0,0,0,0.5), 0 0 25px ${activeWorld.glowColor}`,
-          marginBottom: '32px',
+          boxShadow: `0 12px 35px rgba(0,0,0,0.35), 0 0 25px ${activeWorld.glowColor}`,
+          marginBottom: '28px',
           position: 'relative',
           overflow: 'hidden',
-          background: `radial-gradient(circle at 90% 10%, ${activeWorld.glowColor}, rgba(15, 23, 42, 0.95))`
+          background: `radial-gradient(circle at 90% 10%, ${activeWorld.glowColor}, rgba(15, 23, 42, 0.96))`
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
@@ -153,29 +158,29 @@ export const WorldMap = ({ onSelectLevel }) => {
               <span>{activeWorld.tagline}</span>
             </div>
 
-            <h2 style={{ fontSize: '2rem', color: '#ffffff', marginBottom: '8px' }}>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.2rem)', color: '#FFFFFF', marginBottom: '8px' }}>
               {activeWorld.title}
             </h2>
 
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', maxWidth: '560px' }}>
+            <p style={{ fontSize: '0.92rem', color: '#94A3B8', maxWidth: '560px', lineHeight: 1.5 }}>
               {activeWorld.mascotMessage}
             </p>
           </div>
 
           {/* World Progress Gauge */}
           <div style={{
-            background: 'rgba(0, 0, 0, 0.4)',
-            border: '1px solid var(--border-glass)',
+            background: 'rgba(0, 0, 0, 0.45)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
             borderRadius: '20px',
-            padding: '16px 20px',
+            padding: '14px 20px',
             textAlign: 'center',
-            minWidth: '160px'
+            minWidth: '140px'
           }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>WORLD PROGRESS</div>
+            <div style={{ fontSize: '0.72rem', color: '#94A3B8', fontWeight: 700 }}>WORLD PROGRESS</div>
             <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.6rem', color: activeWorld.color, fontWeight: 800 }}>
               {progressPercent}%
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+            <div style={{ fontSize: '0.75rem', color: '#CBD5E1' }}>
               {completedInWorld} / {activeWorld.levels.length} Labs Done
             </div>
           </div>
@@ -185,11 +190,11 @@ export const WorldMap = ({ onSelectLevel }) => {
       {/* Level Nodes Grid / Map Path */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-        gap: '20px',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+        gap: '18px',
         position: 'relative'
       }}>
-        {activeWorld.levels.map((lvl, index) => {
+        {activeWorld.levels.map((lvl) => {
           const isCompleted = !!gameState.completedLevels[lvl.id];
           const isUnlocked = gameState.unlockedLevels.includes(lvl.id);
           const starsEarned = gameState.completedLevels[lvl.id]?.stars || 0;
@@ -198,25 +203,25 @@ export const WorldMap = ({ onSelectLevel }) => {
             <div
               key={lvl.id}
               onClick={() => handleLevelClick(lvl)}
-              className={`glass-panel map-node ${!isUnlocked ? 'locked' : ''}`}
+              className={`glass-panel-dark map-node ${!isUnlocked ? 'locked' : ''}`}
               style={{
-                padding: '24px 20px',
-                borderRadius: '24px',
+                padding: '20px',
+                borderRadius: '22px',
                 border: isCompleted 
-                  ? '2px solid #10b981' 
+                  ? '2px solid #10B981' 
                   : isUnlocked 
                   ? `2px solid ${activeWorld.color}` 
                   : '1.5px solid rgba(255, 255, 255, 0.08)',
                 background: isUnlocked 
-                  ? 'rgba(15, 23, 42, 0.85)' 
-                  : 'rgba(10, 15, 29, 0.5)',
+                  ? 'rgba(15, 23, 42, 0.9)' 
+                  : 'rgba(10, 15, 29, 0.55)',
                 cursor: isUnlocked ? 'pointer' : 'not-allowed',
-                boxShadow: isUnlocked && !isCompleted ? `0 0 25px ${activeWorld.glowColor}` : 'none',
+                boxShadow: isUnlocked && !isCompleted ? `0 0 25px ${activeWorld.glowColor}` : '0 6px 18px rgba(0,0,0,0.2)',
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                minHeight: '220px',
+                minHeight: '200px',
                 filter: !isUnlocked ? 'grayscale(0.8) opacity(0.6)' : 'none'
               }}
             >
@@ -224,10 +229,10 @@ export const WorldMap = ({ onSelectLevel }) => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                 <span style={{
                   fontFamily: 'var(--font-game)',
-                  fontSize: '0.85rem',
+                  fontSize: '0.82rem',
                   fontWeight: 800,
-                  color: isUnlocked ? activeWorld.color : 'var(--text-muted)',
-                  background: 'rgba(0, 0, 0, 0.4)',
+                  color: isUnlocked ? activeWorld.color : '#64748B',
+                  background: 'rgba(0, 0, 0, 0.45)',
                   padding: '4px 10px',
                   borderRadius: '12px'
                 }}>
@@ -239,14 +244,14 @@ export const WorldMap = ({ onSelectLevel }) => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '2px',
-                    color: '#ffd700',
+                    color: '#FFD700',
                     background: 'rgba(255, 215, 0, 0.15)',
                     padding: '3px 8px',
                     borderRadius: '12px',
                     fontSize: '0.75rem',
                     fontWeight: 'bold'
                   }}>
-                    <Star size={14} fill="#ffd700" color="#ffd700" />
+                    <Star size={14} fill="#FFD700" color="#FFD700" />
                     <span>{starsEarned}/3</span>
                   </div>
                 ) : isUnlocked ? (
@@ -262,21 +267,21 @@ export const WorldMap = ({ onSelectLevel }) => {
                     READY ⭐
                   </span>
                 ) : (
-                  <Lock size={18} color="#64748b" />
+                  <Lock size={18} color="#64748B" />
                 )}
               </div>
 
               {/* Title & Subtitle */}
               <div>
                 <h3 style={{
-                  fontSize: '1.2rem',
-                  color: '#ffffff',
+                  fontSize: '1.15rem',
+                  color: '#FFFFFF',
                   marginBottom: '4px',
                   lineHeight: 1.25
                 }}>
                   {lvl.title}
                 </h3>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '14px' }}>
+                <p style={{ fontSize: '0.82rem', color: '#94A3B8', marginBottom: '14px' }}>
                   {lvl.subtitle}
                 </p>
               </div>
@@ -287,26 +292,26 @@ export const WorldMap = ({ onSelectLevel }) => {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 paddingTop: '12px',
-                borderTop: '1px solid var(--border-glass)',
+                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
                 marginTop: 'auto'
               }}>
                 <div style={{ display: 'flex', gap: '8px', fontSize: '0.75rem', fontWeight: 700 }}>
                   <span style={{ color: 'var(--neon-cyan)' }}>+{lvl.xpReward} XP</span>
-                  <span style={{ color: '#ffd700' }}>🪙 +{lvl.coinReward}</span>
+                  <span style={{ color: '#FFD700' }}>🪙 +{lvl.coinReward}</span>
                 </div>
 
                 <div style={{
-                  width: '34px',
-                  height: '34px',
+                  width: '32px',
+                  height: '32px',
                   borderRadius: '50%',
-                  background: isUnlocked ? (isCompleted ? '#10b981' : activeWorld.color) : '#334155',
+                  background: isUnlocked ? (isCompleted ? '#10B981' : activeWorld.color) : '#334155',
                   color: '#000000',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   boxShadow: isUnlocked ? '0 4px 10px rgba(0,0,0,0.3)' : 'none'
                 }}>
-                  {isUnlocked ? <Play size={16} fill="#000000" /> : <Lock size={14} color="#94a3b8" />}
+                  {isUnlocked ? <Play size={15} fill="#000000" /> : <Lock size={13} color="#94A3B8" />}
                 </div>
               </div>
 
@@ -316,11 +321,11 @@ export const WorldMap = ({ onSelectLevel }) => {
       </div>
 
       {/* Demo helper: Unlock all levels cheat button */}
-      <div style={{ marginTop: '40px', textAlign: 'center' }}>
+      <div style={{ marginTop: '36px', textAlign: 'center' }}>
         <button
           onClick={unlockAllLevels}
           className="btn-game-secondary"
-          style={{ fontSize: '0.85rem', color: 'var(--text-muted)', padding: '6px 16px' }}
+          style={{ fontSize: '0.82rem', color: '#64748B', padding: '6px 14px' }}
         >
           <span>⚡ Unlock All Worlds & Labs (Demo / Teacher Cheat)</span>
         </button>

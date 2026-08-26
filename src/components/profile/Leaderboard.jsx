@@ -21,7 +21,7 @@ export const Leaderboard = ({ onBackToMap }) => {
           width: '64px',
           height: '64px',
           borderRadius: '50%',
-          background: 'linear-gradient(135deg, #ffd700, #ff8c42)',
+          background: 'linear-gradient(135deg, #FFD700, #FF8C42)',
           margin: '0 auto 12px auto',
           display: 'flex',
           alignItems: 'center',
@@ -31,28 +31,28 @@ export const Leaderboard = ({ onBackToMap }) => {
         }}>
           🏆
         </div>
-        <h2 style={{ fontSize: '2rem', color: '#ffffff', marginBottom: '6px' }}>
+        <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.2rem)', color: '#0F172A', marginBottom: '6px' }}>
           Weekly Top Coders & Explorers
         </h2>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+        <p style={{ color: '#64748B', fontSize: '0.92rem' }}>
           Friendly community showcase! Keep coding and experimenting to climb the ranks.
         </p>
       </div>
 
       {/* Leaderboard Table List */}
-      <div className="glass-panel" style={{ padding: '20px', borderRadius: '24px' }}>
+      <div className="glass-panel-dark" style={{ padding: '20px', borderRadius: '24px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {LEADERBOARD_USERS.map((user) => {
             const isTop3 = user.rank <= 3;
             return (
               <div
                 key={user.rank}
-                className="glass-panel"
+                className="glass-panel-dark"
                 style={{
                   padding: '16px 20px',
                   borderRadius: '18px',
-                  border: isTop3 ? `1.5px solid ${user.color}` : '1px solid var(--border-glass)',
-                  background: isTop3 ? `linear-gradient(90deg, ${user.color}15, rgba(15, 23, 42, 0.7))` : 'rgba(15, 23, 42, 0.5)',
+                  border: isTop3 ? `1.5px solid ${user.color}` : '1px solid rgba(255, 255, 255, 0.08)',
+                  background: isTop3 ? `linear-gradient(90deg, ${user.color}20, rgba(15, 23, 42, 0.85))` : 'rgba(15, 23, 42, 0.65)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -79,7 +79,7 @@ export const Leaderboard = ({ onBackToMap }) => {
                   </div>
 
                   <div>
-                    <h4 style={{ fontSize: '1.05rem', color: '#ffffff', marginBottom: '2px' }}>
+                    <h4 style={{ fontSize: '1.05rem', color: '#FFFFFF', marginBottom: '2px' }}>
                       {user.name}
                     </h4>
                     <span style={{ fontSize: '0.75rem', color: user.color, fontWeight: 800 }}>
@@ -89,12 +89,12 @@ export const Leaderboard = ({ onBackToMap }) => {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#ffd700', fontWeight: 700, fontSize: '0.9rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#FFD700', fontWeight: 700, fontSize: '0.9rem' }}>
                     <Star size={16} />
                     <span>{user.xp} XP</span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#ff6b35', fontWeight: 700, fontSize: '0.9rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#FF6B35', fontWeight: 700, fontSize: '0.9rem' }}>
                     <Flame size={16} />
                     <span>{user.streak}d</span>
                   </div>

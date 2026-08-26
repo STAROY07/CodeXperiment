@@ -108,17 +108,17 @@ const TagMatchGame = ({ level, onBackToMap, onComplete }) => {
     <div className="game-container" style={{ maxWidth: '900px', paddingBottom: '60px' }}>
       
       {/* Top Level Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <span style={{ fontSize: '0.8rem', color: '#ff6b35', fontWeight: 800 }}>WORLD 1 • LAB 01</span>
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>{level.title}</h2>
+          <span style={{ fontSize: '0.8rem', color: '#FF6B35', fontWeight: 800 }}>WORLD 1 • LAB 01</span>
+          <h2 style={{ fontSize: '1.8rem', color: '#0F172A' }}>{level.title}</h2>
         </div>
 
         <div style={{ display: 'flex', gap: '10px' }}>
           <button
             onClick={() => setShowHints(true)}
             className="btn-game-secondary"
-            style={{ padding: '8px 16px', fontSize: '0.85rem', color: '#ffd700' }}
+            style={{ padding: '8px 16px', fontSize: '0.85rem', color: '#D97706' }}
           >
             <Lightbulb size={16} />
             <span>Hint</span>
@@ -134,17 +134,17 @@ const TagMatchGame = ({ level, onBackToMap, onComplete }) => {
       </div>
 
       {/* Mascot Tip & Feedback Box */}
-      <div className="glass-panel" style={{
+      <div className="glass-panel-dark" style={{
         padding: '16px 20px',
         borderRadius: '18px',
         marginBottom: '24px',
-        border: '1.5px solid rgba(255, 107, 53, 0.4)',
+        border: '1.5px solid rgba(255, 107, 53, 0.45)',
         display: 'flex',
         alignItems: 'center',
         gap: '12px'
       }}>
         <div style={{ fontSize: '28px' }}>🤖</div>
-        <div style={{ fontSize: '0.95rem', color: '#f8fafc', fontWeight: 600 }}>
+        <div style={{ fontSize: '0.95rem', color: '#F8FAFC', fontWeight: 600 }}>
           {feedback}
         </div>
       </div>
@@ -152,14 +152,14 @@ const TagMatchGame = ({ level, onBackToMap, onComplete }) => {
       {/* Matching Columns */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: '24px',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+        gap: '20px',
         marginBottom: '30px'
       }}>
         
         {/* Left Column: Code Tags */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <h3 style={{ fontSize: '1.1rem', color: '#ff6b35', marginBottom: '4px' }}>1. HTML Tags</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <h3 style={{ fontSize: '1.1rem', color: '#FF6B35', marginBottom: '4px' }}>1. HTML Tags</h3>
           {tags.map((tag) => {
             const isMatched = matchedPairs.includes(tag.id);
             const isSelected = selectedTag?.id === tag.id;
@@ -259,14 +259,14 @@ const CharacterCardBuilder = ({ level, onBackToMap, onComplete }) => {
   return (
     <div className="game-container" style={{ maxWidth: '1000px', paddingBottom: '60px' }}>
       
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <span style={{ fontSize: '0.8rem', color: '#ff6b35', fontWeight: 800 }}>WORLD 1 • LAB 02</span>
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>{level.title}</h2>
+          <span style={{ fontSize: '0.8rem', color: '#FF6B35', fontWeight: 800 }}>WORLD 1 • LAB 02</span>
+          <h2 style={{ fontSize: '1.8rem', color: '#0F172A' }}>{level.title}</h2>
         </div>
 
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 16px', color: '#ffd700' }}>
+          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 16px', color: '#D97706' }}>
             <Lightbulb size={16} />
             <span>Hint</span>
           </button>
@@ -278,8 +278,8 @@ const CharacterCardBuilder = ({ level, onBackToMap, onComplete }) => {
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-        gap: '24px'
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+        gap: '20px'
       }}>
         
         {/* Controls & Live Code */}
@@ -493,14 +493,14 @@ const TagHuntDetective = ({ level, onBackToMap, onComplete }) => {
   return (
     <div className="game-container" style={{ maxWidth: '840px', paddingBottom: '60px' }}>
       
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <span style={{ fontSize: '0.8rem', color: '#ff6b35', fontWeight: 800 }}>WORLD 1 • LAB 03</span>
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>{level.title}</h2>
+          <span style={{ fontSize: '0.8rem', color: '#FF6B35', fontWeight: 800 }}>WORLD 1 • LAB 03</span>
+          <h2 style={{ fontSize: '1.8rem', color: '#0F172A' }}>{level.title}</h2>
         </div>
 
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 16px', color: '#ffd700' }}>
+          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 16px', color: '#D97706' }}>
             <Lightbulb size={16} />
             <span>Hint</span>
           </button>
@@ -510,65 +510,68 @@ const TagHuntDetective = ({ level, onBackToMap, onComplete }) => {
         </div>
       </div>
 
-      <div className="glass-panel" style={{
+      <div className="glass-panel-dark" style={{
         padding: '16px 20px',
         borderRadius: '18px',
         marginBottom: '20px',
-        border: '1.5px solid rgba(255, 107, 53, 0.4)',
+        border: '1.5px solid rgba(255, 107, 53, 0.45)',
         display: 'flex',
         alignItems: 'center',
         gap: '12px'
       }}>
         <div style={{ fontSize: '28px' }}>🕵️</div>
-        <div style={{ fontSize: '0.95rem', color: '#f8fafc', fontWeight: 600 }}>
+        <div style={{ fontSize: '0.95rem', color: '#F8FAFC', fontWeight: 600 }}>
           {feedback}
         </div>
       </div>
 
       {/* Code Viewer */}
-      <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', marginBottom: '24px' }}>
-        <div style={{ fontSize: '0.8rem', color: '#ff6b35', fontWeight: 800, marginBottom: '8px' }}>
+      <div className="glass-panel-dark" style={{ padding: '20px', borderRadius: '20px', marginBottom: '24px' }}>
+        <div style={{ fontSize: '0.8rem', color: '#FF6B35', fontWeight: 800, marginBottom: '8px' }}>
           BROKEN CODE INSPECTOR:
         </div>
         <pre style={{
           fontFamily: 'var(--font-code)',
           fontSize: '1rem',
-          color: '#38bdf8',
+          color: '#38BDF8',
           lineHeight: 1.6,
           background: '#040711',
           padding: '16px',
-          borderRadius: '12px'
+          borderRadius: '12px',
+          overflowX: 'auto',
+          maxWidth: '100%'
         }}>
           {brokenSnippet}
         </pre>
       </div>
 
       {/* Multiple Choice Tag Options */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '14px' }}>
         {options.map((opt) => {
           const isSelected = selectedAnswer?.id === opt.id;
           return (
             <button
               key={opt.id}
               onClick={() => handleSelect(opt)}
-              className="glass-panel"
+              className="glass-panel-dark"
               style={{
                 padding: '18px',
                 borderRadius: '16px',
-                border: isSelected ? (opt.isCorrect ? '2px solid #10b981' : '2px solid #ff3366') : '1px solid var(--border-glass)',
-                background: isSelected ? (opt.isCorrect ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 51, 102, 0.2)') : 'rgba(15, 23, 42, 0.7)',
-                color: '#ffffff',
+                border: isSelected ? (opt.isCorrect ? '2px solid #10B981' : '2px solid #FF3366') : '1px solid var(--border-glass-dark)',
+                background: isSelected ? (opt.isCorrect ? 'rgba(16, 185, 129, 0.25)' : 'rgba(255, 51, 102, 0.25)') : 'rgba(15, 23, 42, 0.85)',
+                color: '#FFFFFF',
                 fontFamily: 'var(--font-code)',
                 fontSize: '0.95rem',
                 cursor: 'pointer',
                 textAlign: 'left',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between'
+                justifyContent: 'space-between',
+                minHeight: '52px'
               }}
             >
               <span>{opt.text}</span>
-              {isSelected && (opt.isCorrect ? <CheckCircle2 size={18} color="#10b981" /> : <span>❌</span>)}
+              {isSelected && (opt.isCorrect ? <CheckCircle2 size={18} color="#10B981" /> : <span>❌</span>)}
             </button>
           );
         })}
@@ -615,14 +618,14 @@ const HtmlBossLevel = ({ level, onBackToMap, onComplete }) => {
   return (
     <div className="game-container" style={{ maxWidth: '1100px', paddingBottom: '60px' }}>
       
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <span style={{ fontSize: '0.8rem', color: '#ff6b35', fontWeight: 800 }}>👑 WORLD 1 BOSS LEVEL</span>
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>{level.title}</h2>
+          <span style={{ fontSize: '0.8rem', color: '#FF6B35', fontWeight: 800 }}>👑 WORLD 1 BOSS LEVEL</span>
+          <h2 style={{ fontSize: '1.8rem', color: '#0F172A' }}>{level.title}</h2>
         </div>
 
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 16px', color: '#ffd700' }}>
+          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 16px', color: '#D97706' }}>
             <Lightbulb size={16} />
             <span>Hint</span>
           </button>
@@ -635,7 +638,7 @@ const HtmlBossLevel = ({ level, onBackToMap, onComplete }) => {
       {/* Split Code Editor & Live Preview */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
         gap: '20px',
         marginBottom: '24px'
       }}>

@@ -88,21 +88,21 @@ export const WebMaster = ({ level, onBackToMap }) => {
       
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <span style={{ fontSize: '0.8rem', color: '#10b981', fontWeight: 800 }}>👑 WORLD 6 • GRANDMASTER LEVEL</span>
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>{level.title}</h2>
+          <span style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 800 }}>👑 WORLD 6 • GRANDMASTER LEVEL</span>
+          <h2 style={{ fontSize: '1.8rem', color: '#0F172A' }}>{level.title}</h2>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <button
             onClick={() => setShowReference(!showReference)}
             className="btn-game-secondary"
-            style={{ padding: '8px 14px', fontSize: '0.85rem', color: '#10b981' }}
+            style={{ padding: '8px 14px', fontSize: '0.85rem', color: '#059669' }}
           >
             <Layers size={16} />
-            <span>{showReference ? 'Hide Target Design' : 'View Target Goal 🎯'}</span>
+            <span>{showReference ? 'Hide Goal' : 'View Goal 🎯'}</span>
           </button>
 
-          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 14px', color: '#ffd700', fontSize: '0.85rem' }}>
+          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 14px', color: '#D97706', fontSize: '0.85rem' }}>
             <Lightbulb size={16} />
             <span>Hint</span>
           </button>
@@ -115,66 +115,72 @@ export const WebMaster = ({ level, onBackToMap }) => {
 
       {/* Target Reference Info Box */}
       {showReference && (
-        <div className="glass-panel" style={{
+        <div className="glass-panel-dark" style={{
           padding: '16px 20px',
           borderRadius: '18px',
           marginBottom: '16px',
-          border: '1.5px solid #10b981',
-          background: 'rgba(16, 185, 129, 0.1)'
+          border: '1.5px solid #10B981',
+          background: 'rgba(16, 185, 129, 0.12)'
         }}>
-          <h4 style={{ color: '#10b981', fontSize: '1rem', marginBottom: '4px' }}>🎯 Target Specification:</h4>
-          <p style={{ fontSize: '0.9rem', color: '#f8fafc' }}>{level.targetDescription}</p>
+          <h4 style={{ color: '#10B981', fontSize: '1rem', marginBottom: '4px' }}>🎯 Target Specification:</h4>
+          <p style={{ fontSize: '0.9rem', color: '#F8FAFC' }}>{level.targetDescription}</p>
         </div>
       )}
 
       {/* Main Split Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px', marginBottom: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px', marginBottom: '20px' }}>
         
         {/* Editor */}
-        <div className="glass-panel" style={{ padding: '16px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
+        <div className="glass-panel-dark" style={{ padding: '16px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
           
-          <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', borderBottom: '1px solid var(--border-glass)', paddingBottom: '10px' }}>
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px', overflowX: 'auto' }}>
             <button
               onClick={() => setActiveTab('html')}
               style={{
-                background: activeTab === 'html' ? '#ff6b35' : 'rgba(255,255,255,0.06)',
-                color: '#ffffff',
+                background: activeTab === 'html' ? '#FF6B35' : 'rgba(255,255,255,0.06)',
+                color: '#FFFFFF',
                 border: 'none',
                 padding: '6px 14px',
                 borderRadius: '8px',
-                fontWeight: 800,
-                cursor: 'pointer'
+                fontWeight: 700,
+                cursor: 'pointer',
+                fontSize: '0.82rem',
+                minHeight: '36px'
               }}
             >
-              HTML
+              index.html
             </button>
             <button
               onClick={() => setActiveTab('css')}
               style={{
-                background: activeTab === 'css' ? '#00d2ff' : 'rgba(255,255,255,0.06)',
-                color: activeTab === 'css' ? '#000000' : '#ffffff',
+                background: activeTab === 'css' ? '#00D2FF' : 'rgba(255,255,255,0.06)',
+                color: activeTab === 'css' ? '#000000' : '#FFFFFF',
                 border: 'none',
                 padding: '6px 14px',
                 borderRadius: '8px',
-                fontWeight: 800,
-                cursor: 'pointer'
+                fontWeight: 700,
+                cursor: 'pointer',
+                fontSize: '0.82rem',
+                minHeight: '36px'
               }}
             >
-              CSS
+              style.css
             </button>
             <button
               onClick={() => setActiveTab('js')}
               style={{
-                background: activeTab === 'js' ? '#ffd700' : 'rgba(255,255,255,0.06)',
+                background: activeTab === 'js' ? '#FFD700' : 'rgba(255,255,255,0.06)',
                 color: '#000000',
                 border: 'none',
                 padding: '6px 14px',
                 borderRadius: '8px',
-                fontWeight: 800,
-                cursor: 'pointer'
+                fontWeight: 700,
+                cursor: 'pointer',
+                fontSize: '0.82rem',
+                minHeight: '36px'
               }}
             >
-              JS
+              script.js
             </button>
           </div>
 
@@ -184,7 +190,7 @@ export const WebMaster = ({ level, onBackToMap }) => {
               rows={12}
               value={htmlCode}
               onChange={(e) => setHtmlCode(e.target.value)}
-              style={{ minHeight: '300px' }}
+              style={{ minHeight: '280px' }}
             />
           )}
 
@@ -194,7 +200,7 @@ export const WebMaster = ({ level, onBackToMap }) => {
               rows={12}
               value={cssCode}
               onChange={(e) => setCssCode(e.target.value)}
-              style={{ minHeight: '300px' }}
+              style={{ minHeight: '280px' }}
             />
           )}
 
@@ -204,74 +210,65 @@ export const WebMaster = ({ level, onBackToMap }) => {
               rows={12}
               value={jsCode}
               onChange={(e) => setJsCode(e.target.value)}
-              style={{ minHeight: '300px' }}
+              style={{ minHeight: '280px' }}
             />
           )}
 
           <button
             onClick={runAutomatedGrader}
             className="btn-game-primary"
-            style={{
-              marginTop: '12px',
-              justifyContent: 'center',
-              background: 'linear-gradient(135deg, #10b981, #059669)',
-              boxShadow: '0 6px 0 #047857'
-            }}
+            style={{ marginTop: '12px', justifyContent: 'center', background: 'linear-gradient(135deg, #10B981, #059669)' }}
           >
-            <Play size={18} />
-            <span>RUN AUTO-GRADER INSPECTION 📊</span>
+            <Play size={16} />
+            <span>RUN CODE AUDIT & AI GRADER 🤖</span>
           </button>
         </div>
 
-        {/* Live Preview & Grader Output */}
-        <div className="glass-panel" style={{ padding: '16px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 800, marginBottom: '10px' }}>
-            INDEPENDENT LIVE PREVIEW:
+        {/* Live Web View */}
+        <div className="glass-panel-dark" style={{ padding: '16px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: '0.85rem', color: '#94A3B8', fontWeight: 800, marginBottom: '10px' }}>
+            AUTONOMOUS CYBER-RENDER:
           </div>
 
-          <div style={{ flex: 1, minHeight: '260px', borderRadius: '12px', overflow: 'hidden', border: '2px solid #334155' }}>
+          <div style={{
+            flex: 1,
+            background: '#080C1A',
+            borderRadius: '12px',
+            overflow: 'hidden',
+            border: '2px solid #1E293B',
+            minHeight: '280px'
+          }}>
             <iframe
-              title="Master Live Preview"
+              title="Webmaster Preview"
               srcDoc={previewDoc}
-              style={{ width: '100%', height: '100%', minHeight: '260px', border: 'none' }}
+              style={{ width: '100%', height: '100%', minHeight: '280px', border: 'none' }}
               sandbox="allow-scripts"
             />
           </div>
 
-          {/* Grader Feedback Result */}
           {gradeResult && (
             <div style={{
-              marginTop: '14px',
-              background: 'rgba(0,0,0,0.4)',
-              borderRadius: '14px',
-              padding: '14px',
-              border: gradeResult.passedAll ? '1.5px solid #10b981' : '1.5px solid #ef4444'
+              marginTop: '12px',
+              background: gradeResult.passedAll ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)',
+              border: gradeResult.passedAll ? '1.5px solid #10B981' : '1.5px solid #EF4444',
+              borderRadius: '12px',
+              padding: '12px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span style={{ fontWeight: 800, color: gradeResult.passedAll ? '#10b981' : '#ef4444' }}>
-                  {gradeResult.passedAll ? '🎉 MASTERY ACHIEVED!' : '⚠️ CRITERIA DEFICIT'}
+                <span style={{ fontWeight: 800, color: gradeResult.passedAll ? '#10B981' : '#EF4444' }}>
+                  {gradeResult.passedAll ? 'GRADE: PASSED (EXCELLENT)' : 'GRADE: NEEDS REFINEMENT'}
                 </span>
-                <span style={{ fontFamily: 'var(--font-game)', fontSize: '1.2rem', color: '#ffd700' }}>
-                  Score: {gradeResult.score} / 100
-                </span>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                {gradeResult.breakdown.map((item, idx) => (
-                  <div key={idx} style={{ fontSize: '0.8rem', color: item.passed ? '#10b981' : '#94a3b8' }}>
-                    {item.passed ? '✅' : '❌'} {item.name} (+{item.weight} pts)
-                  </div>
-                ))}
+                <span style={{ fontWeight: 900, fontSize: '1.1rem', color: '#FFFFFF' }}>{gradeResult.score}/100</span>
               </div>
 
               {gradeResult.passedAll && (
                 <button
                   onClick={handleFinish}
                   className="btn-game-green"
-                  style={{ width: '100%', marginTop: '12px', justifyContent: 'center', fontSize: '1.1rem' }}
+                  style={{ width: '100%', justifyContent: 'center', marginTop: '8px' }}
                 >
                   <span>CLAIM GRANDMASTER CROWN 👑</span>
-                  <ArrowRight size={20} />
+                  <ArrowRight size={18} />
                 </button>
               )}
             </div>
@@ -281,13 +278,7 @@ export const WebMaster = ({ level, onBackToMap }) => {
 
       </div>
 
-      <HintModal 
-        levelId={level.id}
-        hints={level.hints}
-        isOpen={showHints}
-        onClose={() => setShowHints(false)}
-      />
-
+      <HintModal levelId={level.id} hints={level.hints} isOpen={showHints} onClose={() => setShowHints(false)} />
     </div>
   );
 };

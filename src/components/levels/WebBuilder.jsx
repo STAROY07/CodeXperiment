@@ -85,21 +85,21 @@ export const WebBuilder = ({ level, onBackToMap }) => {
       {/* Top Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <span style={{ fontSize: '0.8rem', color: '#a855f7', fontWeight: 800 }}>WORLD 5 • WEB BUILDER 0{level.number}</span>
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>{level.title}</h2>
+          <span style={{ fontSize: '0.8rem', color: '#8B5CF6', fontWeight: 800 }}>WORLD 5 • WEB BUILDER 0{level.number}</span>
+          <h2 style={{ fontSize: '1.8rem', color: '#0F172A' }}>{level.title}</h2>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
           <button
             onClick={handleSave}
             className="btn-game-secondary"
-            style={{ padding: '8px 14px', fontSize: '0.85rem', color: savedSuccess ? '#10b981' : '#f8fafc' }}
+            style={{ padding: '8px 14px', fontSize: '0.85rem', color: savedSuccess ? '#10B981' : '#0F172A' }}
           >
             <Save size={16} />
-            <span>{savedSuccess ? 'Saved to Profile! ✨' : 'Save Project'}</span>
+            <span>{savedSuccess ? 'Saved! ✨' : 'Save Project'}</span>
           </button>
 
-          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 14px', color: '#ffd700', fontSize: '0.85rem' }}>
+          <button onClick={() => setShowHints(true)} className="btn-game-secondary" style={{ padding: '8px 14px', color: '#D97706', fontSize: '0.85rem' }}>
             <Lightbulb size={16} />
             <span>Hint</span>
           </button>
@@ -118,27 +118,28 @@ export const WebBuilder = ({ level, onBackToMap }) => {
       {/* Main Split IDE Workspace */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
         gap: '20px',
         marginBottom: '20px'
       }}>
         
         {/* Left Column: Code Editor Tabs */}
-        <div className="glass-panel" style={{ padding: '16px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
+        <div className="glass-panel-dark" style={{ padding: '16px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
           
           {/* Tab Selector */}
-          <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', borderBottom: '1px solid var(--border-glass)', paddingBottom: '10px' }}>
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px', overflowX: 'auto' }}>
             <button
               onClick={() => { soundFx.playClick(); setActiveTab('html'); }}
               style={{
-                background: activeTab === 'html' ? '#ff6b35' : 'rgba(255,255,255,0.06)',
-                color: '#ffffff',
+                background: activeTab === 'html' ? '#FF6B35' : 'rgba(255,255,255,0.06)',
+                color: '#FFFFFF',
                 border: 'none',
                 padding: '6px 16px',
                 borderRadius: '10px',
                 fontWeight: 800,
                 cursor: 'pointer',
-                fontSize: '0.85rem'
+                fontSize: '0.85rem',
+                minHeight: '38px'
               }}
             >
               HTML &lt;/&gt;
@@ -147,14 +148,15 @@ export const WebBuilder = ({ level, onBackToMap }) => {
             <button
               onClick={() => { soundFx.playClick(); setActiveTab('css'); }}
               style={{
-                background: activeTab === 'css' ? '#00d2ff' : 'rgba(255,255,255,0.06)',
-                color: activeTab === 'css' ? '#000000' : '#ffffff',
+                background: activeTab === 'css' ? '#00D2FF' : 'rgba(255,255,255,0.06)',
+                color: activeTab === 'css' ? '#000000' : '#FFFFFF',
                 border: 'none',
                 padding: '6px 16px',
                 borderRadius: '10px',
                 fontWeight: 800,
                 cursor: 'pointer',
-                fontSize: '0.85rem'
+                fontSize: '0.85rem',
+                minHeight: '38px'
               }}
             >
               CSS &#123; &#125;
@@ -163,14 +165,15 @@ export const WebBuilder = ({ level, onBackToMap }) => {
             <button
               onClick={() => { soundFx.playClick(); setActiveTab('js'); }}
               style={{
-                background: activeTab === 'js' ? '#ffd700' : 'rgba(255,255,255,0.06)',
+                background: activeTab === 'js' ? '#FFD700' : 'rgba(255,255,255,0.06)',
                 color: '#000000',
                 border: 'none',
                 padding: '6px 16px',
                 borderRadius: '10px',
                 fontWeight: 800,
                 cursor: 'pointer',
-                fontSize: '0.85rem'
+                fontSize: '0.85rem',
+                minHeight: '38px'
               }}
             >
               JS ( ) =&gt;
@@ -181,10 +184,10 @@ export const WebBuilder = ({ level, onBackToMap }) => {
           {activeTab === 'html' && (
             <textarea
               className="code-area"
-              rows={14}
+              rows={12}
               value={htmlCode}
               onChange={(e) => setHtmlCode(e.target.value)}
-              style={{ minHeight: '340px' }}
+              style={{ minHeight: '300px' }}
               placeholder="Write your HTML markup here..."
             />
           )}
@@ -192,10 +195,10 @@ export const WebBuilder = ({ level, onBackToMap }) => {
           {activeTab === 'css' && (
             <textarea
               className="code-area"
-              rows={14}
+              rows={12}
               value={cssCode}
               onChange={(e) => setCssCode(e.target.value)}
-              style={{ minHeight: '340px' }}
+              style={{ minHeight: '300px' }}
               placeholder="Write your CSS stylesheet here..."
             />
           )}
@@ -203,17 +206,17 @@ export const WebBuilder = ({ level, onBackToMap }) => {
           {activeTab === 'js' && (
             <textarea
               className="code-area"
-              rows={14}
+              rows={12}
               value={jsCode}
               onChange={(e) => setJsCode(e.target.value)}
-              style={{ minHeight: '340px' }}
+              style={{ minHeight: '300px' }}
               placeholder="Write your JavaScript logic here..."
             />
           )}
 
           {/* Requirements Checklist */}
           <div style={{
-            background: 'rgba(0, 0, 0, 0.4)',
+            background: 'rgba(0, 0, 0, 0.45)',
             borderRadius: '14px',
             padding: '12px 14px',
             marginTop: '12px',
@@ -221,11 +224,11 @@ export const WebBuilder = ({ level, onBackToMap }) => {
             flexDirection: 'column',
             gap: '6px'
           }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 800 }}>
+            <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontWeight: 800 }}>
               PROJECT REQUIREMENTS:
             </div>
             {evaluatedRequirements.map((req, idx) => (
-              <div key={idx} style={{ fontSize: '0.82rem', color: req.passed ? '#10b981' : '#94a3b8', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div key={idx} style={{ fontSize: '0.82rem', color: req.passed ? '#10B981' : '#94A3B8', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 {req.passed ? '✅' : '⚪'} {req.text}
               </div>
             ))}
@@ -234,15 +237,15 @@ export const WebBuilder = ({ level, onBackToMap }) => {
         </div>
 
         {/* Right Column: Live Browser Window Preview */}
-        <div className="glass-panel" style={{ padding: '16px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
+        <div className="glass-panel-dark" style={{ padding: '16px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>
           
           {/* Browser Header Bar */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444' }} />
-              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b' }} />
-              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981' }} />
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginLeft: '6px' }}>
+              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#EF4444' }} />
+              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#F59E0B' }} />
+              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10B981' }} />
+              <span style={{ fontSize: '0.75rem', color: '#94A3B8', marginLeft: '6px' }}>
                 https://codexperiment.app/live/{level.projectType}
               </span>
             </div>
@@ -251,10 +254,10 @@ export const WebBuilder = ({ level, onBackToMap }) => {
               <button
                 onClick={() => setViewMode('desktop')}
                 style={{
-                  background: viewMode === 'desktop' ? 'rgba(255,255,255,0.15)' : 'transparent',
+                  background: viewMode === 'desktop' ? 'rgba(255,255,255,0.2)' : 'transparent',
                   border: 'none',
-                  color: '#ffffff',
-                  padding: '4px',
+                  color: '#FFFFFF',
+                  padding: '6px',
                   borderRadius: '6px',
                   cursor: 'pointer'
                 }}
@@ -264,10 +267,10 @@ export const WebBuilder = ({ level, onBackToMap }) => {
               <button
                 onClick={() => setViewMode('mobile')}
                 style={{
-                  background: viewMode === 'mobile' ? 'rgba(255,255,255,0.15)' : 'transparent',
+                  background: viewMode === 'mobile' ? 'rgba(255,255,255,0.2)' : 'transparent',
                   border: 'none',
-                  color: '#ffffff',
-                  padding: '4px',
+                  color: '#FFFFFF',
+                  padding: '6px',
                   borderRadius: '6px',
                   cursor: 'pointer'
                 }}
@@ -280,23 +283,23 @@ export const WebBuilder = ({ level, onBackToMap }) => {
           {/* Iframe Preview Container */}
           <div style={{
             flex: 1,
-            background: '#ffffff',
+            background: '#FFFFFF',
             borderRadius: '12px',
             overflow: 'hidden',
             border: '2px solid #334155',
             display: 'flex',
             justifyContent: 'center',
-            minHeight: '380px'
+            minHeight: '340px'
           }}>
             <iframe
               title="Live Preview"
               srcDoc={previewDoc}
               style={{
-                width: viewMode === 'mobile' ? '320px' : '100%',
+                width: viewMode === 'mobile' ? 'min(100%, 320px)' : '100%',
                 height: '100%',
-                minHeight: '380px',
+                minHeight: '340px',
                 border: 'none',
-                background: '#ffffff',
+                background: '#FFFFFF',
                 transition: 'width 0.3s ease'
               }}
               sandbox="allow-scripts"
@@ -310,7 +313,7 @@ export const WebBuilder = ({ level, onBackToMap }) => {
               marginTop: '14px',
               justifyContent: 'center',
               fontSize: '1.15rem',
-              background: 'linear-gradient(135deg, #a855f7, #6366f1)'
+              background: 'linear-gradient(135deg, #A855F7, #6366F1)'
             }}
           >
             <span>SUBMIT COMPLETED WEBPAGE 🚀</span>

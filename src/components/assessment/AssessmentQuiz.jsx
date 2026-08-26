@@ -71,8 +71,8 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
       {/* Top Banner */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
         <div>
-          <span style={{ fontSize: '0.8rem', color: '#ffd700', fontWeight: 800 }}>CEP ASSESSMENT SUITE 🎓</span>
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>Learning Progress & Evaluation</h2>
+          <span style={{ fontSize: '0.8rem', color: '#D97706', fontWeight: 800 }}>CEP ASSESSMENT SUITE 🎓</span>
+          <h2 style={{ fontSize: '1.8rem', color: '#0F172A' }}>Learning Evaluation & Gain</h2>
         </div>
 
         {/* Switcher */}
@@ -80,14 +80,15 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
           <button
             onClick={() => handleResetQuiz('preTest')}
             style={{
-              background: activeQuizType === 'preTest' ? '#ffd700' : 'rgba(255,255,255,0.08)',
-              color: activeQuizType === 'preTest' ? '#000000' : '#ffffff',
-              border: 'none',
+              background: activeQuizType === 'preTest' ? '#FFD700' : '#FFFFFF',
+              color: '#0F172A',
+              border: activeQuizType === 'preTest' ? '2px solid #D97706' : '1.5px solid #CBD5E1',
               padding: '8px 16px',
               borderRadius: '12px',
               fontWeight: 800,
               fontSize: '0.85rem',
-              cursor: 'pointer'
+              cursor: 'pointer',
+              minHeight: '40px'
             }}
           >
             Pre-Test Quiz
@@ -95,14 +96,15 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
           <button
             onClick={() => handleResetQuiz('postTest')}
             style={{
-              background: activeQuizType === 'postTest' ? '#10b981' : 'rgba(255,255,255,0.08)',
-              color: activeQuizType === 'postTest' ? '#000000' : '#ffffff',
-              border: 'none',
+              background: activeQuizType === 'postTest' ? '#10B981' : '#FFFFFF',
+              color: activeQuizType === 'postTest' ? '#FFFFFF' : '#0F172A',
+              border: activeQuizType === 'postTest' ? '2px solid #059669' : '1.5px solid #CBD5E1',
               padding: '8px 16px',
               borderRadius: '12px',
               fontWeight: 800,
               fontSize: '0.85rem',
-              cursor: 'pointer'
+              cursor: 'pointer',
+              minHeight: '40px'
             }}
           >
             Post-Test Quiz
@@ -113,7 +115,7 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
       {/* Before vs After Score Comparison Pill */}
       {(gameState.preTestResult || gameState.postTestResult) && (
         <div 
-          className="glass-panel"
+          className="glass-panel-dark"
           style={{
             padding: '16px 20px',
             borderRadius: '20px',
@@ -124,21 +126,21 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
             justifyContent: 'space-around',
             flexWrap: 'wrap',
             gap: '16px',
-            background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(16, 185, 129, 0.08))'
+            background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(16, 185, 129, 0.1))'
           }}
         >
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 800 }}>BEFORE GAMEPLAY (PRE-TEST)</div>
-            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.5rem', color: '#ffd700', fontWeight: 800 }}>
+            <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontWeight: 800 }}>BEFORE GAMEPLAY (PRE-TEST)</div>
+            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.5rem', color: '#FFD700', fontWeight: 800 }}>
               {gameState.preTestResult ? `${gameState.preTestResult.percentage}% (${gameState.preTestResult.score}/${gameState.preTestResult.total})` : 'Not Taken'}
             </div>
           </div>
 
-          <div style={{ fontSize: '24px' }}>➔</div>
+          <div style={{ fontSize: '24px', color: '#94A3B8' }}>➔</div>
 
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 800 }}>AFTER GAMEPLAY (POST-TEST)</div>
-            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.5rem', color: '#10b981', fontWeight: 800 }}>
+            <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontWeight: 800 }}>AFTER GAMEPLAY (POST-TEST)</div>
+            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.5rem', color: '#10B981', fontWeight: 800 }}>
               {gameState.postTestResult ? `${gameState.postTestResult.percentage}% (${gameState.postTestResult.score}/${gameState.postTestResult.total})` : 'Not Taken'}
             </div>
           </div>
@@ -146,13 +148,13 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
           {gameState.preTestResult && gameState.postTestResult && (
             <div style={{
               background: 'rgba(16, 185, 129, 0.2)',
-              border: '1px solid #10b981',
+              border: '1px solid #10B981',
               padding: '6px 14px',
               borderRadius: '12px',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              color: '#10b981',
+              color: '#10B981',
               fontFamily: 'var(--font-game)',
               fontWeight: 800
             }}>
@@ -165,24 +167,24 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
 
       {/* Main Quiz Flow */}
       {!isSubmitted ? (
-        <div className="glass-panel" style={{ padding: '28px 24px', borderRadius: '24px' }}>
+        <div className="glass-panel-dark" style={{ padding: '28px 24px', borderRadius: '24px' }}>
           
           {/* Progress bar */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '8px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#94A3B8', marginBottom: '8px' }}>
             <span>Question {currentQuestionIndex + 1} of {questions.length}</span>
             <span>{Math.round(((currentQuestionIndex + 1) / questions.length) * 100)}%</span>
           </div>
 
-          <div style={{ height: '6px', background: '#1e293b', borderRadius: '3px', overflow: 'hidden', marginBottom: '24px' }}>
+          <div style={{ height: '6px', background: '#1E293B', borderRadius: '3px', overflow: 'hidden', marginBottom: '24px' }}>
             <div style={{
               height: '100%',
               width: `${((currentQuestionIndex + 1) / questions.length) * 100}%`,
-              background: activeQuizType === 'preTest' ? 'linear-gradient(90deg, #ffd700, #ff8c42)' : 'linear-gradient(90deg, #10b981, #00d2ff)',
+              background: activeQuizType === 'preTest' ? 'linear-gradient(90deg, #FFD700, #FF8C42)' : 'linear-gradient(90deg, #10B981, #00D2FF)',
               transition: 'width 0.3s'
             }} />
           </div>
 
-          <h3 style={{ fontSize: '1.3rem', color: '#ffffff', marginBottom: '20px', lineHeight: 1.35 }}>
+          <h3 style={{ fontSize: '1.25rem', color: '#FFFFFF', marginBottom: '20px', lineHeight: 1.35 }}>
             {currentQ.question}
           </h3>
 
@@ -194,13 +196,13 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
                 <button
                   key={idx}
                   onClick={() => handleSelectOption(idx)}
-                  className="glass-panel"
+                  className="glass-panel-dark"
                   style={{
                     padding: '16px',
                     borderRadius: '16px',
-                    border: isSelected ? '2px solid var(--neon-cyan)' : '1px solid var(--border-glass)',
-                    background: isSelected ? 'rgba(0, 210, 255, 0.15)' : 'rgba(15, 23, 42, 0.6)',
-                    color: '#ffffff',
+                    border: isSelected ? '2px solid #00D2FF' : '1px solid rgba(255, 255, 255, 0.1)',
+                    background: isSelected ? 'rgba(0, 210, 255, 0.18)' : 'rgba(15, 23, 42, 0.75)',
+                    color: '#FFFFFF',
                     fontSize: '0.95rem',
                     textAlign: 'left',
                     cursor: 'pointer',
@@ -208,11 +210,12 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     boxShadow: isSelected ? '0 0 15px rgba(0, 210, 255, 0.3)' : 'none',
-                    transition: 'all 0.15s'
+                    transition: 'all 0.15s',
+                    minHeight: '48px'
                   }}
                 >
-                  <span>{option}</span>
-                  {isSelected && <CheckCircle2 size={18} color="#00d2ff" />}
+                  <span style={{ lineHeight: 1.4 }}>{option}</span>
+                  {isSelected && <CheckCircle2 size={18} color="#00D2FF" style={{ flexShrink: 0, marginLeft: '8px' }} />}
                 </button>
               );
             })}
@@ -236,29 +239,29 @@ export const AssessmentQuiz = ({ onFinishAssessment, onBackToMap }) => {
         </div>
       ) : (
         /* Results View */
-        <div className="glass-panel" style={{ padding: '36px 24px', borderRadius: '28px', textAlign: 'center' }}>
+        <div className="glass-panel-dark" style={{ padding: '36px 24px', borderRadius: '28px', textAlign: 'center' }}>
           <div style={{ fontSize: '48px', marginBottom: '12px' }}>
             {activeQuizType === 'postTest' ? '🎓🌟' : '🚀🧪'}
           </div>
 
-          <h2 style={{ fontSize: '1.8rem', color: '#ffffff', marginBottom: '6px' }}>
+          <h2 style={{ fontSize: '1.8rem', color: '#FFFFFF', marginBottom: '6px' }}>
             {quizData.title} Completed!
           </h2>
 
-          <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
+          <p style={{ color: '#94A3B8', marginBottom: '24px' }}>
             Thank you for participating in the CodeXperiment scientific learning study!
           </p>
 
           <div style={{
             display: 'inline-block',
-            background: 'rgba(0,0,0,0.4)',
-            border: '2px solid #10b981',
+            background: 'rgba(0,0,0,0.45)',
+            border: '2px solid #10B981',
             borderRadius: '20px',
             padding: '16px 32px',
             marginBottom: '28px'
           }}>
-            <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>YOUR SCORE</div>
-            <div style={{ fontFamily: 'var(--font-game)', fontSize: '2.5rem', color: '#10b981', fontWeight: 900 }}>
+            <div style={{ fontSize: '0.85rem', color: '#94A3B8' }}>YOUR SCORE</div>
+            <div style={{ fontFamily: 'var(--font-game)', fontSize: '2.5rem', color: '#10B981', fontWeight: 900 }}>
               {activeQuizType === 'preTest' ? gameState.preTestResult?.percentage : gameState.postTestResult?.percentage}%
             </div>
           </div>

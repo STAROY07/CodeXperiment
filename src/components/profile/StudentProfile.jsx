@@ -42,12 +42,12 @@ export const StudentProfile = ({ onBackToMap }) => {
       
       {/* Top Banner Profile Card */}
       <div 
-        className="glass-panel" 
+        className="glass-panel-dark" 
         style={{
           padding: '32px 28px',
           borderRadius: '28px',
-          border: '2px solid rgba(168, 85, 247, 0.4)',
-          boxShadow: '0 10px 40px rgba(0,0,0,0.5), 0 0 30px rgba(168, 85, 247, 0.2)',
+          border: '2px solid rgba(168, 85, 247, 0.45)',
+          boxShadow: '0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(168, 85, 247, 0.25)',
           marginBottom: '32px',
           display: 'flex',
           alignItems: 'center',
@@ -63,13 +63,14 @@ export const StudentProfile = ({ onBackToMap }) => {
             width: '88px',
             height: '88px',
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #a855f7, #00d2ff)',
+            background: 'linear-gradient(135deg, #A855F7, #00D2FF)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '44px',
             boxShadow: '0 0 25px rgba(168, 85, 247, 0.6)',
-            border: '3px solid #ffffff'
+            border: '3px solid #FFFFFF',
+            flexShrink: 0
           }}>
             {gameState.avatar}
           </div>
@@ -84,12 +85,13 @@ export const StudentProfile = ({ onBackToMap }) => {
                     onChange={(e) => setNameInput(e.target.value)}
                     style={{
                       background: 'rgba(0,0,0,0.5)',
-                      border: '1px solid var(--neon-cyan)',
+                      border: '1.5px solid #00D2FF',
                       borderRadius: '8px',
                       padding: '4px 10px',
-                      color: '#ffffff',
+                      color: '#FFFFFF',
                       fontFamily: 'var(--font-game)',
-                      fontSize: '1.4rem'
+                      fontSize: '1.25rem',
+                      outline: 'none'
                     }}
                   />
                   <button onClick={handleSaveName} className="btn-game-primary" style={{ padding: '4px 12px', fontSize: '0.85rem' }}>
@@ -98,10 +100,10 @@ export const StudentProfile = ({ onBackToMap }) => {
                 </div>
               ) : (
                 <>
-                  <h2 style={{ fontSize: '1.8rem', color: '#ffffff' }}>{gameState.playerName}</h2>
+                  <h2 style={{ fontSize: '1.8rem', color: '#FFFFFF' }}>{gameState.playerName}</h2>
                   <button
                     onClick={() => setIsEditing(true)}
-                    style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: '#94A3B8', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                   >
                     <Edit2 size={16} />
                   </button>
@@ -111,7 +113,7 @@ export const StudentProfile = ({ onBackToMap }) => {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '4px' }}>
               <span style={{
-                background: 'linear-gradient(90deg, #00d2ff, #a855f7)',
+                background: 'linear-gradient(90deg, #00D2FF, #A855F7)',
                 color: '#000000',
                 padding: '2px 10px',
                 borderRadius: '12px',
@@ -120,7 +122,7 @@ export const StudentProfile = ({ onBackToMap }) => {
               }}>
                 {gameState.rank}
               </span>
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+              <span style={{ color: '#CBD5E1', fontSize: '0.85rem' }}>
                 Level {gameState.level}
               </span>
             </div>
@@ -128,24 +130,24 @@ export const StudentProfile = ({ onBackToMap }) => {
         </div>
 
         {/* Quick Stats Grid */}
-        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-          <div style={{ background: 'rgba(0,0,0,0.4)', padding: '10px 16px', borderRadius: '16px', border: '1px solid var(--border-glass)' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>TOTAL STARS</div>
-            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.4rem', color: '#ffd700', fontWeight: 800 }}>
+        <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+          <div style={{ background: 'rgba(0,0,0,0.45)', padding: '10px 16px', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.1)', minWidth: '100px' }}>
+            <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>TOTAL STARS</div>
+            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.3rem', color: '#FFD700', fontWeight: 800 }}>
               ⭐ {gameState.stars}
             </div>
           </div>
 
-          <div style={{ background: 'rgba(0,0,0,0.4)', padding: '10px 16px', borderRadius: '16px', border: '1px solid var(--border-glass)' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>COINS BANK</div>
-            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.4rem', color: '#ffd700', fontWeight: 800 }}>
+          <div style={{ background: 'rgba(0,0,0,0.45)', padding: '10px 16px', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.1)', minWidth: '100px' }}>
+            <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>COINS BANK</div>
+            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.3rem', color: '#FFD700', fontWeight: 800 }}>
               🪙 {gameState.coins}
             </div>
           </div>
 
-          <div style={{ background: 'rgba(0,0,0,0.4)', padding: '10px 16px', borderRadius: '16px', border: '1px solid var(--border-glass)' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>LABS DONE</div>
-            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.4rem', color: '#10b981', fontWeight: 800 }}>
+          <div style={{ background: 'rgba(0,0,0,0.45)', padding: '10px 16px', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.1)', minWidth: '100px' }}>
+            <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>LABS DONE</div>
+            <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.3rem', color: '#10B981', fontWeight: 800 }}>
               🧪 {completedLevelCount}
             </div>
           </div>
@@ -154,11 +156,11 @@ export const StudentProfile = ({ onBackToMap }) => {
       </div>
 
       {/* Avatar Picker Section */}
-      <div className="glass-panel" style={{ padding: '20px 24px', borderRadius: '20px', marginBottom: '32px' }}>
-        <h3 style={{ fontSize: '1.1rem', color: '#00d2ff', marginBottom: '12px' }}>
+      <div className="glass-panel-dark" style={{ padding: '20px 24px', borderRadius: '20px', marginBottom: '32px' }}>
+        <h3 style={{ fontSize: '1.1rem', color: '#00D2FF', marginBottom: '12px' }}>
           Select Your Explorer Avatar
         </h3>
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           {avatars.map((emoji, idx) => (
             <button
               key={idx}
@@ -168,7 +170,7 @@ export const StudentProfile = ({ onBackToMap }) => {
                 height: '48px',
                 borderRadius: '14px',
                 background: gameState.avatar === emoji ? 'rgba(0, 210, 255, 0.25)' : 'rgba(255, 255, 255, 0.06)',
-                border: gameState.avatar === emoji ? '2px solid var(--neon-cyan)' : '1px solid var(--border-glass)',
+                border: gameState.avatar === emoji ? '2px solid #00D2FF' : '1px solid rgba(255, 255, 255, 0.1)',
                 fontSize: '24px',
                 cursor: 'pointer',
                 transition: 'transform 0.15s'
@@ -181,25 +183,25 @@ export const StudentProfile = ({ onBackToMap }) => {
       </div>
 
       {/* Badges Showcase Wall */}
-      <div className="glass-panel" style={{ padding: '24px', borderRadius: '24px', marginBottom: '32px' }}>
-        <h3 style={{ fontSize: '1.3rem', color: '#ffffff', marginBottom: '6px' }}>
+      <div className="glass-panel-dark" style={{ padding: '24px', borderRadius: '24px', marginBottom: '32px' }}>
+        <h3 style={{ fontSize: '1.3rem', color: '#FFFFFF', marginBottom: '6px' }}>
           🎖️ Science & Coding Badges Wall
         </h3>
-        <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '20px' }}>
+        <p style={{ fontSize: '0.85rem', color: '#94A3B8', marginBottom: '20px' }}>
           Unlock badges by completing boss challenges across all worlds!
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '16px' }}>
           {BADGES.map((badge) => {
             const isUnlocked = gameState.unlockedBadges.includes(badge.id);
             return (
               <div
                 key={badge.id}
-                className="glass-panel badge-slot"
+                className="glass-panel-dark badge-slot"
                 style={{
                   padding: '18px',
                   borderRadius: '18px',
-                  border: isUnlocked ? `2px solid ${badge.color}` : '1px solid var(--border-glass)',
+                  border: isUnlocked ? `2px solid ${badge.color}` : '1px solid rgba(255, 255, 255, 0.08)',
                   background: isUnlocked ? 'rgba(15, 23, 42, 0.85)' : 'rgba(10, 15, 30, 0.4)',
                   textAlign: 'center',
                   filter: isUnlocked ? 'none' : 'grayscale(1) opacity(0.4)'
@@ -221,10 +223,10 @@ export const StudentProfile = ({ onBackToMap }) => {
                   {isUnlocked ? '🏅' : '🔒'}
                 </div>
 
-                <h4 style={{ fontSize: '1rem', color: '#ffffff', marginBottom: '4px' }}>
+                <h4 style={{ fontSize: '1rem', color: '#FFFFFF', marginBottom: '4px' }}>
                   {badge.name}
                 </h4>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.3 }}>
+                <p style={{ fontSize: '0.78rem', color: '#94A3B8', lineHeight: 1.3 }}>
                   {badge.description}
                 </p>
               </div>
@@ -234,21 +236,21 @@ export const StudentProfile = ({ onBackToMap }) => {
       </div>
 
       {/* Saved Web Projects */}
-      <div className="glass-panel" style={{ padding: '24px', borderRadius: '24px', marginBottom: '32px' }}>
-        <h3 style={{ fontSize: '1.3rem', color: '#ffffff', marginBottom: '14px' }}>
+      <div className="glass-panel-dark" style={{ padding: '24px', borderRadius: '24px', marginBottom: '32px' }}>
+        <h3 style={{ fontSize: '1.3rem', color: '#FFFFFF', marginBottom: '14px' }}>
           🚀 Saved Web Projects ({gameState.createdProjects.length})
         </h3>
 
         {gameState.createdProjects.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+          <div style={{ textAlign: 'center', padding: '20px', color: '#94A3B8', fontSize: '0.9rem' }}>
             No saved custom projects yet. Visit World 5 (Web Builder) or the Code Lab Sandbox to create your own!
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '14px' }}>
             {gameState.createdProjects.map((proj) => (
-              <div key={proj.id} style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-glass)', padding: '16px', borderRadius: '16px' }}>
-                <h4 style={{ color: '#00d2ff', fontSize: '1rem', marginBottom: '4px' }}>{proj.title}</h4>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Created on {proj.date}</div>
+              <div key={proj.id} style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255, 255, 255, 0.1)', padding: '16px', borderRadius: '16px' }}>
+                <h4 style={{ color: '#00D2FF', fontSize: '1rem', marginBottom: '4px' }}>{proj.title}</h4>
+                <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Created on {proj.date}</div>
               </div>
             ))}
           </div>
@@ -264,7 +266,7 @@ export const StudentProfile = ({ onBackToMap }) => {
             }
           }}
           className="btn-game-secondary"
-          style={{ fontSize: '0.85rem', color: '#ff3366', borderColor: 'rgba(255, 51, 102, 0.3)' }}
+          style={{ fontSize: '0.85rem', color: '#FF3366', borderColor: 'rgba(255, 51, 102, 0.3)' }}
         >
           <RotateCcw size={16} />
           <span>Reset My Progress</span>
