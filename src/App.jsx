@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { GameProvider, useGame } from './context/GameContext';
 import { Header } from './components/common/Header';
+import { BottomNav } from './components/common/BottomNav';
 import { MascotGuide } from './components/common/MascotGuide';
 import { LevelCompleteModal } from './components/common/LevelCompleteModal';
 import { LandingPage } from './components/landing/LandingPage';
 import { WorldMap } from './components/map/WorldMap';
+import { WorldDetail } from './components/map/WorldDetail';
 import { HtmlMiniGames } from './components/levels/HtmlMiniGames';
 import { CssMiniGames } from './components/levels/CssMiniGames';
 import { JsMiniGames } from './components/levels/JsMiniGames';
@@ -15,37 +17,51 @@ import { FreePlaySandbox } from './components/sandbox/FreePlaySandbox';
 import { AssessmentQuiz } from './components/assessment/AssessmentQuiz';
 import { TeacherDashboard } from './components/teacher/TeacherDashboard';
 import { StudentProfile } from './components/profile/StudentProfile';
+import { AchievementsPage } from './components/profile/AchievementsPage';
 import { Leaderboard } from './components/profile/Leaderboard';
+import { SettingsPage } from './components/settings/SettingsPage';
+import { HelpPage } from './components/help/HelpPage';
 import { WORLDS } from './data/gameData';
 import { soundFx } from './utils/audio';
 
 function GameApp() {
-  const [currentView, setCurrentView] = useState('landing'); // 'landing' | 'map' | 'level' | 'sandbox' | 'assessment' | 'teacher' | 'profile' | 'leaderboard'
-  const [activeLevelId, setActiveLevelId] = useState(null);
+  const [currentView, setCurrentView] = useState('landing'); // 'landing' | 'map' | 'world' | 'level' | 'sandbox' | 'assessment' | 'teacher' | 'profile' | 'achievements' | 'leaderboard' | 'settings' | 'help'
+  const [selectedWorldId, setSelectedWorldId] = useState('world-1');
+  const [activeLevelId, setActiveLevelId] = useState('w1-l1');
 
   const allLevels = WORLDS.flatMap(w => w.levels);
   const currentLevel = allLevels.find(l => l.id === activeLevelId) || allLevels[0];
+  const activeWorld = WORLDS.find(w => w.id === selectedWorldId) || WORLDS[0];
 
   const handleStartGame = () => {
     setCurrentView('map');
   };
 
+  const handleSelectWorld = (worldId) => {
+    setSelectedWorldId(worldId);
+    setCurrentView('world');
+  };
+
   const handleSelectLevel = (levelId) => {
     setActiveLevelId(levelId);
+    // Track world for this level
+    const parentWorld = WORLDS.find(w => w.levels.some(l => l.id === levelId));
+    if (parentWorld) setSelectedWorldId(parentWorld.id);
     setCurrentView('level');
   };
 
   const handleNextLevel = (nextLevelId) => {
     if (nextLevelId) {
       setActiveLevelId(nextLevelId);
+      const parentWorld = WORLDS.find(w => w.levels.some(l => l.id === nextLevelId));
+      if (parentWorld) setSelectedWorldId(parentWorld.id);
       setCurrentView('level');
     } else {
-      setCurrentView('map');
+      setCurrentView('world');
     }
   };
 
   const handleReplayLevel = () => {
-    // Re-render current level
     const currentId = activeLevelId;
     setActiveLevelId(null);
     setTimeout(() => {
@@ -58,29 +74,33 @@ function GameApp() {
   const renderLevelRunner = () => {
     if (!currentLevel) return null;
 
+    const handleBackToWorld = () => {
+      setCurrentView('world');
+    };
+
     if (currentLevel.id.startsWith('w1-')) {
-      return <HtmlMiniGames level={currentLevel} onBackToMap={() => setCurrentView('map')} />;
+      return <HtmlMiniGames level={currentLevel} onBackToMap={handleBackToWorld} />;
     }
     if (currentLevel.id.startsWith('w2-')) {
-      return <CssMiniGames level={currentLevel} onBackToMap={() => setCurrentView('map')} />;
+      return <CssMiniGames level={currentLevel} onBackToMap={handleBackToWorld} />;
     }
     if (currentLevel.id.startsWith('w3-')) {
-      return <JsMiniGames level={currentLevel} onBackToMap={() => setCurrentView('map')} />;
+      return <JsMiniGames level={currentLevel} onBackToMap={handleBackToWorld} />;
     }
     if (currentLevel.id.startsWith('w4-')) {
-      return <BugHunter level={currentLevel} onBackToMap={() => setCurrentView('map')} />;
+      return <BugHunter level={currentLevel} onBackToMap={handleBackToWorld} />;
     }
     if (currentLevel.id.startsWith('w5-')) {
-      return <WebBuilder level={currentLevel} onBackToMap={() => setCurrentView('map')} />;
+      return <WebBuilder level={currentLevel} onBackToMap={handleBackToWorld} />;
     }
     if (currentLevel.id.startsWith('w6-')) {
-      return <WebMaster level={currentLevel} onBackToMap={() => setCurrentView('map')} />;
+      return <WebMaster level={currentLevel} onBackToMap={handleBackToWorld} />;
     }
-    return <HtmlMiniGames level={currentLevel} onBackToMap={() => setCurrentView('map')} />;
+    return <HtmlMiniGames level={currentLevel} onBackToMap={handleBackToWorld} />;
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: '30px' }}>
       
       {/* Top Universal Navbar */}
       <Header currentView={currentView} setView={setCurrentView} />
@@ -91,11 +111,24 @@ function GameApp() {
           <LandingPage 
             onStartGame={handleStartGame} 
             onOpenAssessment={() => setCurrentView('assessment')}
+            onOpenHelp={() => setCurrentView('help')}
+            onSelectWorld={handleSelectWorld}
           />
         )}
 
         {currentView === 'map' && (
-          <WorldMap onSelectLevel={handleSelectLevel} />
+          <WorldMap 
+            onSelectWorld={handleSelectWorld}
+            onSelectLevel={handleSelectLevel} 
+          />
+        )}
+
+        {currentView === 'world' && (
+          <WorldDetail 
+            worldId={selectedWorldId}
+            onBackToMap={() => setCurrentView('map')}
+            onSelectLevel={handleSelectLevel}
+          />
         )}
 
         {currentView === 'level' && renderLevelRunner()}
@@ -116,22 +149,44 @@ function GameApp() {
         )}
 
         {currentView === 'profile' && (
-          <StudentProfile onBackToMap={() => setCurrentView('map')} />
+          <StudentProfile 
+            onBackToMap={() => setCurrentView('map')}
+            onOpenWorld={handleSelectWorld}
+            onOpenAchievements={() => setCurrentView('achievements')}
+          />
+        )}
+
+        {currentView === 'achievements' && (
+          <AchievementsPage onBackToMap={() => setCurrentView('map')} />
         )}
 
         {currentView === 'leaderboard' && (
           <Leaderboard onBackToMap={() => setCurrentView('map')} />
+        )}
+
+        {currentView === 'settings' && (
+          <SettingsPage onBackToMap={() => setCurrentView('map')} />
+        )}
+
+        {currentView === 'help' && (
+          <HelpPage 
+            onStartGame={handleStartGame}
+            onOpenAssessment={() => setCurrentView('assessment')}
+          />
         )}
       </main>
 
       {/* Persistent Mascot Assistant */}
       <MascotGuide />
 
+      {/* Mobile Bottom Navigation */}
+      <BottomNav currentView={currentView} setView={setCurrentView} />
+
       {/* Celebratory Level Complete Modal */}
       <LevelCompleteModal 
         onNextLevel={handleNextLevel}
         onReplay={handleReplayLevel}
-        onBackToMap={() => setCurrentView('map')}
+        onBackToMap={() => setCurrentView('world')}
       />
 
     </div>

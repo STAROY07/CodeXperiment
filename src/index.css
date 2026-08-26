@@ -4,21 +4,22 @@
    Brand: Play. Experiment. Code. Level Up.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Main Background: Soft Light Yellow / Warm Cream / Pale Beige */
   --bg-primary: #FAF6EE;
-  --bg-secondary: #F3EBDD;
+  --bg-secondary: #F4ECE0;
   --bg-cream-card: #FFFFFF;
   --bg-cream-card-hover: #FFFDF9;
   
   /* Coding & Game Mainframe: Deep Black + Dark Navy */
   --bg-dark-code: #080C1A;
   --bg-dark-navy: #0F172A;
-  --bg-card-dark: rgba(15, 23, 42, 0.94);
-  --bg-card-dark-hover: rgba(26, 38, 70, 0.96);
-  --bg-glass-dark: rgba(8, 14, 30, 0.85);
+  --bg-header-navy: #0B1120;
+  --bg-card-dark: rgba(15, 23, 42, 0.95);
+  --bg-card-dark-hover: rgba(26, 38, 70, 0.98);
+  --bg-glass-dark: rgba(8, 14, 30, 0.88);
 
   /* Text Hierarchy */
   --text-main: #0F172A;
@@ -48,9 +49,9 @@
   --font-code: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* Shadows */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 10px 25px -3px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 20px 40px -4px rgba(15, 23, 42, 0.12);
+  --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 12px 30px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 24px 48px -6px rgba(15, 23, 42, 0.14);
   --shadow-neon: 0 0 25px rgba(0, 210, 255, 0.35);
   --shadow-glow-orange: 0 0 25px rgba(255, 107, 53, 0.4);
   --shadow-glow-purple: 0 0 25px rgba(139, 92, 246, 0.4);
@@ -74,9 +75,9 @@ html, body {
   overflow-x: hidden;
   position: relative;
   background-image: 
-    radial-gradient(circle at 10% 15%, rgba(245, 158, 11, 0.07) 0%, transparent 40%),
-    radial-gradient(circle at 90% 85%, rgba(0, 210, 255, 0.07) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.04) 0%, transparent 60%);
+    radial-gradient(circle at 10% 15%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(0, 210, 255, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.03) 0%, transparent 60%);
   background-attachment: fixed;
 }
 
@@ -89,11 +90,11 @@ html, body {
   background: var(--bg-secondary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #CBD5E1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #94A3B8;
 }
 
 /* Typography Helpers */
@@ -106,15 +107,80 @@ h1, h2, h3, h4, .font-game {
 }
 
 /* ==========================================================================
+   Spacious Layout Containers
+   ========================================================================== */
+.page-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 24px 100px 24px;
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 20px 16px 90px 16px;
+  }
+}
+
+.game-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 80px 20px;
+}
+
+@media (max-width: 768px) {
+  .game-container {
+    padding: 16px 14px 80px 14px;
+  }
+}
+
+/* ==========================================================================
+   Spacious Card Styles
+   ========================================================================== */
+/* Cream / White Surface Card (Light Theme) */
+.card-cream {
+  background: var(--bg-cream-card);
+  border: 1.5px solid rgba(15, 23, 42, 0.07);
+  border-radius: 24px;
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-cream:hover {
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Deep Navy / Dark Gaming Card */
+.glass-panel-dark {
+  background: var(--bg-card-dark);
+  border: 1.5px solid var(--border-glass-dark);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  color: var(--text-dark-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel {
+  background: var(--bg-card-dark);
+  border: 1.5px solid var(--border-glass-dark);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  color: var(--text-dark-card);
+}
+
+/* ==========================================================================
    Game Buttons (Desktop & Touch Optimized)
    ========================================================================== */
 .btn-game-primary {
   background: linear-gradient(135deg, #00D2FF, #0284C7);
   color: #04101E;
   font-family: var(--font-game);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  padding: 12px 26px;
+  padding: 14px 28px;
   border-radius: 50px;
   border: none;
   cursor: pointer;
@@ -127,6 +193,7 @@ h1, h2, h3, h4, .font-game {
   text-decoration: none;
   user-select: none;
   touch-action: manipulation;
+  min-height: 48px;
 }
 .btn-game-primary:hover {
   transform: translateY(-2px);
@@ -138,29 +205,56 @@ h1, h2, h3, h4, .font-game {
   box-shadow: 0 1px 0 #0369A1, 0 3px 6px rgba(0, 210, 255, 0.3);
 }
 
-.btn-game-orange {
-  background: linear-gradient(135deg, #FF8C42, #FF6B35);
-  color: #FFFFFF;
+.btn-game-secondary {
+  background: #FFFFFF;
+  color: #0F172A;
   font-family: var(--font-game);
-  font-size: 1.1rem;
-  font-weight: 700;
-  padding: 12px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 22px;
   border-radius: 50px;
-  border: none;
+  border: 1.5px solid #CBD5E1;
   cursor: pointer;
-  box-shadow: 0 5px 0 #C2410C, 0 8px 18px rgba(255, 107, 53, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 3px 0 #94A3B8, 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  user-select: none;
-  touch-action: manipulation;
+  text-decoration: none;
+  min-height: 44px;
+}
+.btn-game-secondary:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+  transform: translateY(-1px);
+}
+.btn-game-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #94A3B8;
+}
+
+.btn-game-orange {
+  background: linear-gradient(135deg, #FF6B35, #FF8C42);
+  color: #FFFFFF;
+  font-family: var(--font-game);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #C2410C, 0 8px 18px rgba(255, 107, 53, 0.35);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
 }
 .btn-game-orange:hover {
   transform: translateY(-2px);
   box-shadow: 0 7px 0 #C2410C, 0 12px 22px rgba(255, 107, 53, 0.5);
-  filter: brightness(1.06);
 }
 .btn-game-orange:active {
   transform: translateY(4px);
@@ -168,23 +262,22 @@ h1, h2, h3, h4, .font-game {
 }
 
 .btn-game-green {
-  background: linear-gradient(135deg, #34D399, #10B981);
-  color: #022C22;
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
   font-family: var(--font-game);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  padding: 12px 26px;
+  padding: 14px 28px;
   border-radius: 50px;
   border: none;
   cursor: pointer;
   box-shadow: 0 5px 0 #047857, 0 8px 18px rgba(16, 185, 129, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  transition: all 0.15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  user-select: none;
-  touch-action: manipulation;
+  min-height: 48px;
 }
 .btn-game-green:hover {
   transform: translateY(-2px);
@@ -195,314 +288,92 @@ h1, h2, h3, h4, .font-game {
   box-shadow: 0 1px 0 #047857;
 }
 
-.btn-game-secondary {
-  background: #FFFFFF;
-  color: var(--text-main);
-  font-family: var(--font-game);
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 9px 20px;
-  border-radius: 50px;
-  border: 1.5px solid #E2E8F0;
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  user-select: none;
-  touch-action: manipulation;
+/* ==========================================================================
+   Code Editor Panels (Dark, Focused, High Contrast)
+   ========================================================================== */
+.code-area {
+  width: 100%;
+  max-width: 100%;
+  background: #040711;
+  color: #38BDF8;
+  font-family: var(--font-code);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  border: 1.5px solid rgba(0, 210, 255, 0.3);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 210, 255, 0.1);
+  outline: none;
+  resize: vertical;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: auto;
 }
-.btn-game-secondary:hover {
-  background: #F8FAFC;
+.code-area:focus {
   border-color: #00D2FF;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-.btn-game-secondary:active {
-  transform: translateY(1px);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 210, 255, 0.25);
 }
 
-.btn-dark-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: #F8FAFC;
-  font-family: var(--font-game);
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 9px 20px;
-  border-radius: 50px;
-  border: 1.5px solid var(--border-glass-dark);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  user-select: none;
-  touch-action: manipulation;
-}
-.btn-dark-secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: var(--neon-cyan);
-  transform: translateY(-2px);
+.preview-window {
+  background: #0B1120;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 /* ==========================================================================
-   Card Panels (Light Warm Cards & Dark Glowing Coding Cards)
+   Map Nodes & World Cards
    ========================================================================== */
-
-/* Dark Coding & Game Panel */
-.glass-panel, .glass-panel-dark {
-  background: var(--bg-card-dark);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid var(--border-glass-dark);
-  border-radius: 24px;
-  color: var(--text-dark-card);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 210, 255, 0.1);
+.world-card {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.world-card:hover {
+  transform: translateY(-6px);
 }
 
-/* Light Warm Cream Panel */
-.glass-panel-light, .cream-card {
-  background: var(--bg-cream-card);
-  border: 1.5px solid #EAE2D2;
-  border-radius: 24px;
-  color: var(--text-main);
-  box-shadow: var(--shadow-md);
+.map-node {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+.map-node:hover:not(.locked) {
+  transform: translateY(-4px) scale(1.02);
+}
+.map-node.locked {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.glass-panel-interactive {
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.glass-panel-interactive:hover {
-  transform: translateY(-4px);
-  border-color: rgba(0, 210, 255, 0.5);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12), 0 0 20px rgba(0, 210, 255, 0.2);
-}
-
-/* Code Editor Textarea (High-Contrast Black + Deep Blue) */
-.code-area {
-  font-family: var(--font-code);
-  font-size: 0.95rem;
-  line-height: 1.55;
-  background: var(--bg-dark-code);
-  color: #E2E8F0;
-  border: 1.5px solid #1E293B;
-  border-radius: 14px;
-  padding: 16px;
-  resize: vertical;
-  outline: none;
-  width: 100%;
-  max-width: 100%;
-  white-space: pre;
-  overflow-x: auto;
-  user-select: text;
-  tab-size: 2;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-.code-area:focus {
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 15px rgba(0, 210, 255, 0.3), inset 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-/* Live Preview Frame */
-.preview-window {
-  background: #FFFFFF;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 2px solid #334155;
-  height: 100%;
-  min-height: 280px;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Container */
-.game-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  width: 100%;
-}
-
-/* Floating Animations */
+/* ==========================================================================
+   Animations
+   ========================================================================== */
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(1.5deg);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }
 .animate-float {
   animation: float 4s ease-in-out infinite;
 }
 
 @keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 35px rgba(0, 210, 255, 0.8);
-  }
-}
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s infinite;
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04); }
 }
 
-/* Modal Overlay */
+@keyframes slideDownMenu {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal Backdrop */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(8, 12, 24, 0.85);
+  background: rgba(4, 7, 18, 0.82);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 100;
   padding: 16px;
-  overflow-y: auto;
-}
-
-/* Badge Slot */
-.badge-slot {
-  position: relative;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.badge-slot:hover {
-  transform: scale(1.06) rotate(2deg);
-}
-
-/* Map Node */
-.map-node {
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.map-node:hover:not(.locked) {
-  transform: scale(1.1) translateY(-4px);
-  filter: brightness(1.15);
-}
-
-/* Radar Scan Line */
-@keyframes scanLine {
-  0% {
-    top: 0%;
-  }
-  100% {
-    top: 100%;
-  }
-}
-.scan-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #FF3366, transparent);
-  box-shadow: 0 0 15px #FF3366;
-  animation: scanLine 2s linear infinite;
-}
-
-/* Mobile Slide Down Drawer Animation */
-@keyframes slideDownMenu {
-  from {
-    opacity: 0;
-    transform: translateY(-15px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-.animate-slide-down {
-  animation: slideDownMenu 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Responsive Table Container */
-.responsive-table-container {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: 16px;
-}
-
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
-
-/* Laptops & Tablets (<= 1024px) */
-@media (max-width: 1024px) {
-  .game-container {
-    padding: 0 1.25rem;
-  }
-  
-  .responsive-split-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-}
-
-/* Tablets (<= 768px) */
-@media (max-width: 768px) {
-  .game-container {
-    padding: 0 1rem;
-  }
-
-  .btn-game-primary,
-  .btn-game-orange,
-  .btn-game-green {
-    font-size: 1rem;
-    padding: 10px 22px;
-  }
-
-  .btn-game-secondary,
-  .btn-dark-secondary {
-    font-size: 0.9rem;
-    padding: 8px 16px;
-  }
-
-  .code-area {
-    font-size: 0.88rem;
-    padding: 12px;
-  }
-}
-
-/* Mobile Devices (<= 480px) */
-@media (max-width: 480px) {
-  .game-container {
-    padding: 0 0.75rem;
-  }
-
-  h1, .text-hero-title {
-    font-size: clamp(1.6rem, 6vw, 2.2rem) !important;
-    line-height: 1.2 !important;
-  }
-
-  h2 {
-    font-size: clamp(1.3rem, 5vw, 1.7rem) !important;
-  }
-
-  .glass-panel, .glass-panel-dark, .glass-panel-light, .cream-card {
-    border-radius: 18px;
-    padding: 16px !important;
-  }
-
-  .btn-game-primary,
-  .btn-game-orange,
-  .btn-game-green,
-  .btn-game-secondary,
-  .btn-dark-secondary {
-    min-height: 44px;
-  }
-}
-
-/* Narrow Screen Safety (<= 360px) */
-@media (max-width: 360px) {
-  .game-container {
-    padding: 0 0.5rem;
-  }
-  
-  .code-area {
-    font-size: 0.82rem;
-    padding: 10px;
-  }
+  z-index: 100;
 }

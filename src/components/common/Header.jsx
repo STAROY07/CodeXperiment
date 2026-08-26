@@ -7,130 +7,375 @@ import {
   Flame, 
   Volume2, 
   VolumeX, 
-  Map, 
-  Code2, 
-  GraduationCap, 
-  Trophy, 
   User, 
-  School,
-  Star,
-  Menu,
-  X,
-  ChevronRight
+  Menu, 
+  X, 
+  MapPin, 
+  Trophy, 
+  School, 
+  BookOpen, 
+  Code2,
+  Home,
+  Award,
+  Settings,
+  HelpCircle
 } from 'lucide-react';
 
 export const Header = ({ currentView, setView }) => {
-  const { gameState, toggleSound, getXpForNextLevel } = useGame();
+  const { gameState, toggleSound } = useGame();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const xpNext = getXpForNextLevel(gameState.level);
-  const xpPercent = Math.min(100, Math.round((gameState.xp / xpNext) * 100));
+  const navItems = [
+    { id: 'landing', label: 'Home', icon: <Home size={18} /> },
+    { id: 'map', label: 'Game Map', icon: <MapPin size={18} /> },
+    { id: 'sandbox', label: 'Code Lab', icon: <Code2 size={18} /> },
+    { id: 'leaderboard', label: 'Ranks', icon: <Trophy size={18} /> },
+    { id: 'achievements', label: 'Achievements', icon: <Award size={18} /> },
+    { id: 'assessment', label: 'CEP Quiz', icon: <BookOpen size={18} /> },
+  ];
 
-  const handleNav = (viewName) => {
+  const handleNavClick = (viewId) => {
     soundFx.playClick();
-    setView(viewName);
+    setView(viewId);
     setMobileMenuOpen(false);
   };
 
-  const navItems = [
-    { id: 'map', label: 'Game Map', icon: <Map size={18} color="#00D2FF" />, color: '#00D2FF' },
-    { id: 'sandbox', label: 'Code Lab', icon: <Code2 size={18} color="#A855F7" />, color: '#A855F7' },
-    { id: 'assessment', label: 'CEP Quiz', icon: <GraduationCap size={18} color="#F59E0B" />, color: '#F59E0B' },
-    { id: 'leaderboard', label: 'Ranks', icon: <Trophy size={18} color="#10B981" />, color: '#10B981' },
-    { id: 'teacher', label: 'Teacher Analytics', icon: <School size={18} color="#FF6B35" />, color: '#FF6B35' },
-  ];
+  const handleSoundToggle = () => {
+    toggleSound();
+    soundFx.playClick();
+  };
 
   return (
-    <>
-      <header className="glass-panel" style={{
-        position: 'sticky',
-        top: '10px',
-        margin: '0 auto 20px auto',
-        maxWidth: '1280px',
-        width: 'calc(100% - 24px)',
-        padding: '10px 16px',
-        borderRadius: '24px',
-        zIndex: 60,
-        border: '1.5px solid rgba(0, 210, 255, 0.35)',
-        boxShadow: '0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 210, 255, 0.15)',
-        background: 'rgba(15, 23, 42, 0.94)'
+    <header style={{
+      background: 'var(--bg-header-navy)',
+      borderBottom: '1.5px solid rgba(255, 255, 255, 0.1)',
+      position: 'sticky',
+      top: 0,
+      zIndex: 50,
+      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)'
+    }}>
+      <div style={{
+        maxWidth: '1360px',
+        margin: '0 auto',
+        padding: '12px 20px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '16px'
       }}>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '12px'
-        }}>
-          
-          {/* Left: Brand Logo & Title */}
-          <div 
-            onClick={() => handleNav('landing')}
+        
+        {/* Brand Logo & Title */}
+        <div 
+          onClick={() => handleNavClick('landing')}
+          style={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            gap: '12px', 
+            cursor: 'pointer',
+            flexShrink: 0
+          }}
+        >
+          <img 
+            src="/assets/codexperiment-logo.png" 
+            alt="CodeXperiment Logo" 
             style={{
+              width: '44px',
+              height: '44px',
+              borderRadius: '50%',
+              objectFit: 'cover',
+              boxShadow: '0 0 16px rgba(0, 210, 255, 0.5)',
+              border: '2px solid #00D2FF'
+            }}
+          />
+          <div>
+            <div style={{
+              fontFamily: 'var(--font-game)',
+              fontSize: '1.35rem',
+              fontWeight: 800,
+              color: '#FFFFFF',
+              lineHeight: 1.1,
+              letterSpacing: '0.4px',
               display: 'flex',
               alignItems: 'center',
-              gap: '10px',
+              gap: '6px'
+            }}>
+              <span>Code</span><span style={{ color: 'var(--neon-cyan)' }}>Xperiment</span>
+            </div>
+            <div style={{
+              fontSize: '0.72rem',
+              color: '#94A3B8',
+              fontWeight: 600,
+              letterSpacing: '0.3px'
+            }}>
+              Play. Experiment. Code. Level Up.
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Navigation Links */}
+        <nav style={{
+          display: 'none',
+          alignItems: 'center',
+          gap: '6px'
+        }} className="desktop-nav">
+          {navItems.map((item) => {
+            const isActive = currentView === item.id || (item.id === 'map' && (currentView === 'map' || currentView === 'world' || currentView === 'level'));
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleNavClick(item.id)}
+                style={{
+                  background: isActive ? 'rgba(0, 210, 255, 0.15)' : 'transparent',
+                  color: isActive ? '#00D2FF' : '#CBD5E1',
+                  border: isActive ? '1px solid rgba(0, 210, 255, 0.4)' : '1px solid transparent',
+                  padding: '8px 16px',
+                  borderRadius: '24px',
+                  fontFamily: 'var(--font-game)',
+                  fontSize: '0.95rem',
+                  fontWeight: isActive ? 700 : 500,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  transition: 'all 0.15s ease'
+                }}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right Stats & Profile Pills */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          
+          {/* Audio Toggle */}
+          <button
+            onClick={handleSoundToggle}
+            style={{
+              background: 'rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              color: gameState.soundEnabled ? '#00D2FF' : '#94A3B8',
+              padding: '8px',
+              borderRadius: '50%',
               cursor: 'pointer',
-              transition: 'transform 0.2s ease',
-              flexShrink: 0
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '38px',
+              height: '38px',
+              transition: 'all 0.15s'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
-            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+            title={gameState.soundEnabled ? 'Mute Sound FX' : 'Enable Sound FX'}
           >
-            <img 
-              src="/assets/codexperiment-logo.png" 
-              alt="CodeXperiment Logo" 
-              style={{
-                width: '42px',
-                height: '42px',
-                objectFit: 'contain',
-                borderRadius: '50%',
-                boxShadow: '0 0 15px rgba(0, 210, 255, 0.5)',
-                border: '1.5px solid #00D2FF'
-              }}
-            />
-            <div>
-              <div style={{
-                fontFamily: 'var(--font-game)',
-                fontSize: '1.35rem',
-                fontWeight: 800,
-                letterSpacing: '0.4px',
-                background: 'linear-gradient(90deg, #00D2FF, #FFD700, #FF6B35)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                lineHeight: 1.1
-              }}>
-                CodeXperiment
-                <span style={{ fontSize: '0.85rem', WebkitTextFillColor: '#38BDF8' }}>&lt;/&gt;</span>
-              </div>
-              <div className="desktop-only" style={{ fontSize: '0.72rem', color: '#94A3B8', fontWeight: 600, letterSpacing: '0.2px' }}>
-                Play. Experiment. Code. Level Up.
-              </div>
+            {gameState.soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+          </button>
+
+          {/* Streak Flame */}
+          <div style={{
+            background: 'rgba(255, 107, 53, 0.15)',
+            border: '1px solid rgba(255, 107, 53, 0.35)',
+            color: '#FF6B35',
+            padding: '6px 12px',
+            borderRadius: '20px',
+            fontSize: '0.85rem',
+            fontWeight: 800,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px'
+          }}>
+            <Flame size={16} fill="#FF6B35" />
+            <span>{gameState.streak}d</span>
+          </div>
+
+          {/* Coin Counter */}
+          <div style={{
+            background: 'rgba(255, 215, 0, 0.15)',
+            border: '1px solid rgba(255, 215, 0, 0.35)',
+            color: '#FFD700',
+            padding: '6px 12px',
+            borderRadius: '20px',
+            fontSize: '0.85rem',
+            fontWeight: 800,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px'
+          }}>
+            <span>🪙</span>
+            <span>{gameState.coins}</span>
+          </div>
+
+          {/* XP & Level Meter (Desktop) */}
+          <div className="desktop-stat-pill" style={{
+            background: 'rgba(0, 210, 255, 0.1)',
+            border: '1px solid rgba(0, 210, 255, 0.3)',
+            padding: '6px 14px',
+            borderRadius: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px'
+          }}>
+            <div style={{
+              background: '#00D2FF',
+              color: '#000000',
+              fontWeight: 800,
+              fontSize: '0.75rem',
+              padding: '2px 8px',
+              borderRadius: '10px'
+            }}>
+              LVL {gameState.level}
+            </div>
+            <div style={{ fontSize: '0.82rem', color: '#FFFFFF', fontWeight: 700 }}>
+              {gameState.xp} XP
             </div>
           </div>
 
-          {/* Desktop Navigation Tabs (Hidden on mobile < 900px) */}
-          <nav className="header-desktop-nav" style={{
+          {/* Settings Button */}
+          <button
+            onClick={() => handleNavClick('settings')}
+            style={{
+              background: currentView === 'settings' ? 'rgba(0, 210, 255, 0.2)' : 'rgba(255, 255, 255, 0.08)',
+              border: currentView === 'settings' ? '1px solid #00D2FF' : '1px solid rgba(255, 255, 255, 0.12)',
+              color: currentView === 'settings' ? '#00D2FF' : '#CBD5E1',
+              padding: '8px',
+              borderRadius: '50%',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '38px',
+              height: '38px'
+            }}
+            title="Game Settings"
+          >
+            <Settings size={18} />
+          </button>
+
+          {/* Profile Pill */}
+          <button
+            onClick={() => handleNavClick('profile')}
+            style={{
+              background: currentView === 'profile' ? 'linear-gradient(135deg, #00D2FF, #8B5CF6)' : 'rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              padding: '4px 12px 4px 6px',
+              borderRadius: '24px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              cursor: 'pointer',
+              color: '#FFFFFF'
+            }}
+          >
+            <div style={{
+              width: '30px',
+              height: '30px',
+              borderRadius: '50%',
+              background: '#0F172A',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '18px'
+            }}>
+              {gameState.avatar}
+            </div>
+            <span style={{ fontSize: '0.85rem', fontWeight: 700 }} className="desktop-stat-pill">
+              {gameState.playerName}
+            </span>
+          </button>
+
+          {/* Mobile Menu Hamburger Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="mobile-menu-btn"
+            style={{
+              background: 'rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              color: '#FFFFFF',
+              padding: '8px',
+              borderRadius: '12px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+
+        </div>
+
+      </div>
+
+      {/* Responsive Styles Injection */}
+      <style>{`
+        @media (min-width: 960px) {
+          .desktop-nav { display: flex !important; }
+          .mobile-menu-btn { display: none !important; }
+          .desktop-stat-pill { display: flex !important; }
+        }
+        @media (max-width: 959px) {
+          .desktop-stat-pill { display: none !important; }
+        }
+      `}</style>
+
+      {/* Mobile Animated Dropdown Drawer */}
+      {mobileMenuOpen && (
+        <div style={{
+          background: 'rgba(11, 17, 32, 0.98)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+          borderBottom: '2px solid var(--neon-cyan)',
+          padding: '20px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+          animation: 'slideDownMenu 0.2s ease-out',
+          boxShadow: '0 20px 40px rgba(0,0,0,0.7)'
+        }}>
+          {/* Mini User Profile Card */}
+          <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '6px',
-            flexWrap: 'wrap'
+            justifyContent: 'space-between',
+            padding: '12px 16px',
+            background: 'rgba(255, 255, 255, 0.05)',
+            borderRadius: '16px',
+            marginBottom: '6px'
           }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ fontSize: '28px' }}>{gameState.avatar}</span>
+              <div>
+                <div style={{ fontWeight: 800, color: '#FFFFFF', fontSize: '1rem' }}>{gameState.playerName}</div>
+                <div style={{ fontSize: '0.75rem', color: '#00D2FF' }}>Level {gameState.level} • {gameState.rank}</div>
+              </div>
+            </div>
+            <div style={{ textAlign: 'right', fontSize: '0.85rem', color: '#FFD700', fontWeight: 800 }}>
+              {gameState.xp} XP
+            </div>
+          </div>
+
+          {/* Navigation Route Links */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
             {navItems.map((item) => {
               const isActive = currentView === item.id;
               return (
                 <button
                   key={item.id}
-                  onClick={() => handleNav(item.id)}
-                  className={`btn-dark-secondary ${isActive ? 'active' : ''}`}
+                  onClick={() => handleNavClick(item.id)}
                   style={{
-                    padding: '6px 14px',
-                    fontSize: '0.88rem',
-                    backgroundColor: isActive ? 'rgba(0, 210, 255, 0.18)' : 'rgba(255, 255, 255, 0.05)',
-                    borderColor: isActive ? item.color : 'var(--border-glass-dark)',
-                    color: isActive ? '#FFFFFF' : '#CBD5E1'
+                    background: isActive ? 'rgba(0, 210, 255, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                    color: isActive ? '#00D2FF' : '#F1F5F9',
+                    border: isActive ? '1.5px solid #00D2FF' : '1px solid rgba(255, 255, 255, 0.08)',
+                    padding: '12px 14px',
+                    borderRadius: '14px',
+                    fontFamily: 'var(--font-game)',
+                    fontSize: '0.95rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    textAlign: 'left'
                   }}
                 >
                   {item.icon}
@@ -138,332 +383,76 @@ export const Header = ({ currentView, setView }) => {
                 </button>
               );
             })}
-          </nav>
+          </div>
 
-          {/* Right Stats & Controls (Desktop) */}
-          <div className="header-desktop-stats" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            
-            {/* XP Meter */}
-            <div style={{
-              background: 'rgba(0, 0, 0, 0.45)',
-              padding: '4px 10px',
-              borderRadius: '16px',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              display: 'flex',
-              flexDirection: 'column',
-              width: '100px'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', fontWeight: 'bold' }}>
-                <span style={{ color: 'var(--neon-cyan)' }}>LVL {gameState.level}</span>
-                <span style={{ color: '#94A3B8' }}>{gameState.xp}/{xpNext}</span>
-              </div>
-              <div style={{
-                height: '5px',
-                width: '100%',
-                background: '#1E293B',
-                borderRadius: '3px',
-                overflow: 'hidden',
-                marginTop: '2px'
-              }}>
-                <div style={{
-                  height: '100%',
-                  width: `${xpPercent}%`,
-                  background: 'linear-gradient(90deg, #00D2FF, #38BDF8)',
-                  transition: 'width 0.4s ease'
-                }} />
-              </div>
-            </div>
-
-            {/* Coins */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              background: 'rgba(245, 158, 11, 0.15)',
-              padding: '5px 10px',
-              borderRadius: '16px',
-              border: '1px solid rgba(245, 158, 11, 0.4)',
-              color: '#FFD700',
-              fontFamily: 'var(--font-game)',
-              fontSize: '0.9rem',
-              fontWeight: 700
-            }}>
-              <Coins size={15} />
-              <span>{gameState.coins}</span>
-            </div>
-
-            {/* Streak */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              background: 'rgba(255, 107, 53, 0.15)',
-              padding: '5px 8px',
-              borderRadius: '16px',
-              border: '1px solid rgba(255, 107, 53, 0.4)',
-              color: '#FF6B35',
-              fontFamily: 'var(--font-game)',
-              fontSize: '0.9rem',
-              fontWeight: 700
-            }}>
-              <Flame size={15} />
-              <span>{gameState.streak}d</span>
-            </div>
-
-            {/* Audio Toggle */}
+          {/* Additional Secondary Links */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginTop: '6px' }}>
             <button
-              onClick={toggleSound}
+              onClick={() => handleNavClick('teacher')}
               style={{
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid var(--border-glass-dark)',
-                color: gameState.soundEnabled ? 'var(--neon-cyan)' : '#64748B',
-                width: '34px',
-                height: '34px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease'
-              }}
-              title={gameState.soundEnabled ? 'Mute Sound' : 'Unmute Sound'}
-            >
-              {gameState.soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-            </button>
-
-            {/* Profile Avatar Pill */}
-            <div
-              onClick={() => handleNav('profile')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(0, 210, 255, 0.25))',
-                border: '1.5px solid rgba(139, 92, 246, 0.5)',
-                padding: '4px 10px 4px 6px',
-                borderRadius: '20px',
-                cursor: 'pointer',
-                transition: 'transform 0.2s'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
-              onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
-            >
-              <span style={{ fontSize: '1.15rem' }}>{gameState.avatar}</span>
-              <span style={{
+                background: currentView === 'teacher' ? 'rgba(255, 107, 53, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                color: currentView === 'teacher' ? '#FF6B35' : '#CBD5E1',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                padding: '10px',
+                borderRadius: '12px',
                 fontSize: '0.82rem',
                 fontWeight: 700,
-                color: '#F8FAFC',
-                maxWidth: '75px',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap'
-              }}>
-                {gameState.playerName}
-              </span>
-            </div>
-
-          </div>
-
-          {/* Mobile Right Controls: Compact Coin Pill + Hamburger Button (< 900px) */}
-          <div className="header-mobile-controls" style={{ display: 'none', alignItems: 'center', gap: '8px' }}>
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              background: 'rgba(245, 158, 11, 0.15)',
-              padding: '4px 8px',
-              borderRadius: '14px',
-              border: '1px solid rgba(245, 158, 11, 0.4)',
-              color: '#FFD700',
-              fontFamily: 'var(--font-game)',
-              fontSize: '0.85rem',
-              fontWeight: 700
-            }}>
-              <Coins size={14} />
-              <span>{gameState.coins}</span>
-            </div>
-
-            <button
-              onClick={() => {
-                soundFx.playClick();
-                setMobileMenuOpen(!mobileMenuOpen);
-              }}
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '12px',
-                background: mobileMenuOpen ? 'rgba(0, 210, 255, 0.25)' : 'rgba(255, 255, 255, 0.08)',
-                border: mobileMenuOpen ? '1.5px solid var(--neon-cyan)' : '1px solid var(--border-glass-dark)',
-                color: mobileMenuOpen ? 'var(--neon-cyan)' : '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease'
-              }}
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
-
-        </div>
-      </header>
-
-      {/* Mobile Animated Dropdown Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div 
-          className="animate-slide-down glass-panel-dark"
-          style={{
-            position: 'fixed',
-            top: '74px',
-            left: '12px',
-            right: '12px',
-            zIndex: 55,
-            padding: '18px',
-            borderRadius: '22px',
-            border: '2px solid rgba(0, 210, 255, 0.4)',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 210, 255, 0.25)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '14px',
-            maxHeight: 'calc(100vh - 90px)',
-            overflowY: 'auto'
-          }}
-        >
-          {/* User Mini Profile Card in Drawer */}
-          <div 
-            onClick={() => handleNav('profile')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '12px 14px',
-              background: 'rgba(0, 0, 0, 0.4)',
-              borderRadius: '16px',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              cursor: 'pointer'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, #A855F7, #00D2FF)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '20px'
-              }}>
-                {gameState.avatar}
-              </div>
-              <div>
-                <div style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '0.95rem' }}>
-                  {gameState.playerName}
-                </div>
-                <div style={{ color: 'var(--neon-cyan)', fontSize: '0.75rem', fontWeight: 600 }}>
-                  LVL {gameState.level} • {gameState.rank}
-                </div>
-              </div>
-            </div>
-            
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ color: '#FF6B35', fontSize: '0.85rem', fontWeight: 700 }}>🔥 {gameState.streak}d</span>
-              <ChevronRight size={16} color="#94A3B8" />
-            </div>
-          </div>
-
-          {/* Navigation Links */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            {navItems.map((item) => {
-              const isActive = currentView === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleNav(item.id)}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '12px 16px',
-                    borderRadius: '14px',
-                    background: isActive ? 'rgba(0, 210, 255, 0.18)' : 'rgba(255, 255, 255, 0.04)',
-                    border: isActive ? `1.5px solid ${item.color}` : '1px solid rgba(255, 255, 255, 0.06)',
-                    color: isActive ? '#FFFFFF' : '#CBD5E1',
-                    fontFamily: 'var(--font-game)',
-                    fontSize: '1rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    transition: 'all 0.15s ease'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </div>
-                  {isActive && <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: item.color }} />}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Drawer Footer: Sound & Profile Switcher */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            paddingTop: '10px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.1)'
-          }}>
-            <button
-              onClick={() => handleNav('profile')}
-              className="btn-game-secondary"
-              style={{ padding: '8px 16px', fontSize: '0.85rem' }}
-            >
-              <User size={16} color="#00D2FF" />
-              <span>Edit Profile</span>
-            </button>
-
-            <button
-              onClick={toggleSound}
-              style={{
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: gameState.soundEnabled ? 'var(--neon-cyan)' : '#94A3B8',
-                padding: '8px 14px',
-                borderRadius: '20px',
-                display: 'flex',
-                alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.85rem',
-                fontWeight: 600,
                 cursor: 'pointer'
               }}
             >
-              {gameState.soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-              <span>{gameState.soundEnabled ? 'Audio On' : 'Muted'}</span>
+              <School size={16} />
+              <span>Teacher</span>
+            </button>
+
+            <button
+              onClick={() => handleNavClick('settings')}
+              style={{
+                background: currentView === 'settings' ? 'rgba(0, 210, 255, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                color: currentView === 'settings' ? '#00D2FF' : '#CBD5E1',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                padding: '10px',
+                borderRadius: '12px',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px',
+                cursor: 'pointer'
+              }}
+            >
+              <Settings size={16} />
+              <span>Settings</span>
+            </button>
+
+            <button
+              onClick={() => handleNavClick('help')}
+              style={{
+                background: currentView === 'help' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                color: currentView === 'help' ? '#10B981' : '#CBD5E1',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                padding: '10px',
+                borderRadius: '12px',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px',
+                cursor: 'pointer'
+              }}
+            >
+              <HelpCircle size={16} />
+              <span>Help</span>
             </button>
           </div>
 
         </div>
       )}
-
-      {/* Responsive Header CSS Switcher */}
-      <style>{`
-        @media (max-width: 900px) {
-          .header-desktop-nav,
-          .header-desktop-stats {
-            display: none !important;
-          }
-          .header-mobile-controls {
-            display: flex !important;
-          }
-          .desktop-only {
-            display: none !important;
-          }
-        }
-      `}</style>
-    </>
+    </header>
   );
 };

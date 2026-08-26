@@ -19,9 +19,8 @@ import {
   Play
 } from 'lucide-react';
 
-export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
+export const LandingPage = ({ onStartGame, onOpenAssessment, onOpenHelp, onSelectWorld }) => {
   const { gameState } = useGame();
-  const [showHowItWorks, setShowHowItWorks] = useState(false);
   const [flaskColor, setFlaskColor] = useState('#00D2FF');
 
   const handleStart = () => {
@@ -29,69 +28,32 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
     onStartGame();
   };
 
-  const featureCards = [
-    {
-      icon: <Gamepad2 size={28} color="#00D2FF" />,
-      title: '🎮 Learn Through Games',
-      desc: 'No dry lectures! Solve sci-fi lab puzzles, match tags, and mix style potions.',
-      color: '#00D2FF',
-      glow: 'rgba(0, 210, 255, 0.25)'
-    },
-    {
-      icon: <Code2 size={28} color="#FF6B35" />,
-      title: '💻 Write Real Code',
-      desc: 'Gradually transition from drag-and-drop to writing authentic HTML, CSS & JavaScript.',
-      color: '#FF6B35',
-      glow: 'rgba(255, 107, 53, 0.25)'
-    },
-    {
-      icon: <Bug size={28} color="#FF3366" />,
-      title: '🐞 Hunt Cyber Bugs',
-      desc: 'Use diagnostic scanners to find missing brackets, broken tags, and typos like a pro.',
-      color: '#FF3366',
-      glow: 'rgba(255, 51, 102, 0.25)'
-    },
-    {
-      icon: <Trophy size={28} color="#FFD700" />,
-      title: '🏆 Earn Epic Rewards',
-      desc: 'Collect XP, coins, streak badges, stars, and unlock master scientist ranks!',
-      color: '#FFD700',
-      glow: 'rgba(255, 215, 0, 0.25)'
-    },
-    {
-      icon: <Globe size={28} color="#A855F7" />,
-      title: '🚀 Build Live Websites',
-      desc: 'Craft gamer cards, cosmic pizza menus, and virtual pet stations with instant preview.',
-      color: '#A855F7',
-      glow: 'rgba(168, 85, 247, 0.25)'
-    }
-  ];
+  const completedCount = Object.keys(gameState.completedLevels).length;
 
   const worldRoadmap = [
-    { num: 1, title: 'HTML Lab', desc: 'Structure digital skeletons & launchpad cards', icon: '🧬', color: '#FF6B35' },
-    { num: 2, title: 'CSS Studio', desc: 'Color mix potions, power buttons & flexbox', icon: '🎨', color: '#00D2FF' },
-    { num: 3, title: 'JS Arena', desc: 'Energize spells, variables & clicker reactor', icon: '⚡', color: '#FFD700' },
-    { num: 4, title: 'Bug Hunter', desc: 'Radar diagnostic scanners & mainframe fixes', icon: '🐞', color: '#FF3366' },
-    { num: 5, title: 'Web Builder', desc: 'Side-by-side IDE with live interactive apps', icon: '🚀', color: '#A855F7' },
-    { num: 6, title: 'Web Master', desc: 'Grandmaster challenge with automated grader', icon: '👑', color: '#10B981' }
+    { id: 'world-1', num: 1, title: 'HTML Lab', desc: 'Structure the digital universe with tags, headers & cards', icon: '🧬', color: '#FF6B35' },
+    { id: 'world-2', num: 2, title: 'CSS Studio', desc: 'Color mix potions, style buttons & magnetic flexbox', icon: '🎨', color: '#00D2FF' },
+    { id: 'world-3', num: 3, title: 'JavaScript Arena', desc: 'Energize functions, variable boosters & clicker reactor', icon: '⚡', color: '#FFD700' },
+    { id: 'world-4', num: 4, title: 'Bug Hunter', desc: 'Radar diagnostic scanners & mainframe syntax fixes', icon: '🐞', color: '#FF3366' },
+    { id: 'world-5', num: 5, title: 'Web Builder', desc: 'Multi-tab IDE crafting real interactive live web apps', icon: '🚀', color: '#A855F7' },
+    { id: 'world-6', num: 6, title: 'Web Master', desc: 'Grandmaster challenge with automated AI code audit', icon: '👑', color: '#10B981' }
   ];
 
   return (
-    <div className="game-container" style={{ paddingBottom: '80px' }}>
+    <div className="page-container">
       
       {/* Hero Section */}
       <section style={{
-        minHeight: '75vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
-        gap: '36px',
-        padding: '30px 0 20px 0'
+        gap: '40px',
+        padding: '20px 0 40px 0'
       }}>
         
         {/* Left Column: Headline & Action Buttons */}
-        <div style={{ flex: '1 1 480px', maxWidth: '640px' }}>
+        <div style={{ flex: '1 1 500px', maxWidth: '640px' }}>
           
           <div style={{
             display: 'inline-flex',
@@ -110,7 +72,7 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
           </div>
 
           <h1 style={{
-            fontSize: 'clamp(2.2rem, 5.5vw, 3.8rem)',
+            fontSize: 'clamp(2.4rem, 5.5vw, 3.8rem)',
             lineHeight: 1.12,
             marginBottom: '14px',
             fontWeight: 900,
@@ -128,9 +90,9 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
 
           <p style={{
             fontFamily: 'var(--font-game)',
-            fontSize: 'clamp(1.15rem, 2.5vw, 1.55rem)',
+            fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)',
             color: '#0284C7',
-            marginBottom: '14px',
+            marginBottom: '16px',
             letterSpacing: '0.4px',
             fontWeight: 700
           }}>
@@ -138,20 +100,20 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
           </p>
 
           <p style={{
-            fontSize: '1.05rem',
-            color: 'var(--text-muted)',
-            lineHeight: 1.6,
-            marginBottom: '28px'
+            fontSize: '1.1rem',
+            color: '#64748B',
+            lineHeight: 1.65,
+            marginBottom: '32px'
           }}>
-            Step into the playful cyber laboratory! Learn to build real websites with <strong>HTML, CSS & JavaScript</strong> by solving mini-games, squashing cyber bugs, and creating live projects.
+            Step into the cyber laboratory! Learn to build real websites with <strong>HTML, CSS & JavaScript</strong> by solving mini-games, squashing bugs, and creating live projects.
           </p>
 
           {/* Action CTAs */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <button
               onClick={handleStart}
               className="btn-game-primary"
-              style={{ fontSize: '1.2rem', padding: '14px 32px' }}
+              style={{ fontSize: '1.15rem', padding: '16px 36px' }}
             >
               <Rocket size={22} />
               <span>START EXPERIMENT 🚀</span>
@@ -160,31 +122,13 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
             <button
               onClick={() => {
                 soundFx.playClick();
-                setShowHowItWorks(true);
+                if (onOpenHelp) onOpenHelp();
               }}
               className="btn-game-secondary"
-              style={{ fontSize: '1rem', padding: '12px 22px' }}
+              style={{ fontSize: '1.05rem', padding: '14px 24px' }}
             >
               <HelpCircle size={18} color="#0284C7" />
               <span>HOW IT WORKS</span>
-            </button>
-
-            <button
-              onClick={() => {
-                soundFx.playClick();
-                onOpenAssessment();
-              }}
-              className="btn-game-secondary"
-              style={{
-                fontSize: '1rem',
-                padding: '12px 22px',
-                borderColor: 'rgba(245, 158, 11, 0.4)',
-                color: '#B45309',
-                backgroundColor: 'rgba(254, 243, 199, 0.6)'
-              }}
-            >
-              <Star size={18} color="#F59E0B" />
-              <span>CEP PRE-TEST</span>
             </button>
           </div>
 
@@ -192,39 +136,39 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '20px',
-            marginTop: '32px',
-            paddingTop: '20px',
+            gap: '24px',
+            marginTop: '36px',
+            paddingTop: '24px',
             borderTop: '1.5px solid rgba(15, 23, 42, 0.08)',
             flexWrap: 'wrap'
           }}>
             <div>
-              <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.45rem', color: '#0284C7', fontWeight: 800 }}>
+              <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.5rem', color: '#0284C7', fontWeight: 800 }}>
                 6 WORLDS
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>HTML to Master IDE</div>
+              <div style={{ fontSize: '0.8rem', color: '#64748B' }}>HTML to Master IDE</div>
             </div>
-            <div style={{ width: '1px', height: '28px', background: 'rgba(15, 23, 42, 0.12)' }} />
+            <div style={{ width: '1px', height: '32px', background: 'rgba(15, 23, 42, 0.12)' }} />
             <div>
-              <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.45rem', color: '#D97706', fontWeight: 800 }}>
+              <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.5rem', color: '#D97706', fontWeight: 800 }}>
                 24+ LABS
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Puzzles & Projects</div>
+              <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Puzzles & Projects</div>
             </div>
-            <div style={{ width: '1px', height: '28px', background: 'rgba(15, 23, 42, 0.12)' }} />
+            <div style={{ width: '1px', height: '32px', background: 'rgba(15, 23, 42, 0.12)' }} />
             <div>
-              <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.45rem', color: '#059669', fontWeight: 800 }}>
-                100% FUN
+              <div style={{ fontFamily: 'var(--font-game)', fontSize: '1.5rem', color: '#059669', fontWeight: 800 }}>
+                100% FREE
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Interactive & Gamified</div>
+              <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Interactive NGO Mission</div>
             </div>
           </div>
 
         </div>
 
-        {/* Right Column: Prominent Logo Emblem & Interactive Flask */}
+        {/* Right Column: Prominent Mascot / Lab Illustration Emblem */}
         <div style={{
-          flex: '1 1 360px',
+          flex: '1 1 380px',
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center'
@@ -233,42 +177,42 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
             className="glass-panel-dark animate-float"
             style={{
               width: '100%',
-              maxWidth: '400px',
-              padding: '28px 24px',
-              borderRadius: '28px',
+              maxWidth: '420px',
+              padding: '32px 28px',
+              borderRadius: '32px',
               border: `2px solid ${flaskColor}`,
-              boxShadow: `0 20px 50px rgba(0,0,0,0.4), 0 0 30px ${flaskColor}55`,
+              boxShadow: `0 24px 60px rgba(0,0,0,0.45), 0 0 35px ${flaskColor}55`,
               textAlign: 'center',
               position: 'relative',
               background: 'linear-gradient(180deg, #0F172A, #080C1A)'
             }}
           >
             {/* Top Official Logo Emblem */}
-            <div style={{ position: 'relative', marginBottom: '16px' }}>
+            <div style={{ position: 'relative', marginBottom: '20px' }}>
               <img
                 src="/assets/codexperiment-logo.png"
                 alt="CodeXperiment Official Logo"
                 style={{
-                  width: '140px',
-                  height: '140px',
+                  width: '150px',
+                  height: '150px',
                   objectFit: 'contain',
                   borderRadius: '50%',
                   margin: '0 auto',
                   display: 'block',
-                  boxShadow: '0 0 30px rgba(0, 210, 255, 0.6), 0 10px 20px rgba(0,0,0,0.5)',
+                  boxShadow: '0 0 30px rgba(0, 210, 255, 0.6), 0 10px 25px rgba(0,0,0,0.5)',
                   border: '3px solid #00D2FF'
                 }}
               />
               <div style={{
-                marginTop: '10px',
+                marginTop: '14px',
                 fontFamily: 'var(--font-game)',
-                fontSize: '1.25rem',
+                fontSize: '1.4rem',
                 fontWeight: 800,
                 color: '#F8FAFC'
               }}>
                 CodeXperiment
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#38BDF8', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.8rem', color: '#38BDF8', fontWeight: 600 }}>
                 Play • Experiment • Code • Level Up
               </div>
             </div>
@@ -276,14 +220,14 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
             {/* Interactive Color Mixing Switcher */}
             <div style={{
               background: 'rgba(0, 0, 0, 0.45)',
-              padding: '14px',
-              borderRadius: '18px',
+              padding: '16px',
+              borderRadius: '20px',
               border: '1px solid rgba(255, 255, 255, 0.08)'
             }}>
-              <div style={{ fontSize: '0.78rem', color: '#94A3B8', marginBottom: '8px', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.82rem', color: '#94A3B8', marginBottom: '10px', fontWeight: 600 }}>
                 Synthesize Energy Core:
               </div>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
                 {[
                   { name: 'Cyan', color: '#00D2FF' },
                   { name: 'Orange', color: '#FF6B35' },
@@ -298,13 +242,13 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
                       setFlaskColor(item.color);
                     }}
                     style={{
-                      width: '32px',
-                      height: '32px',
+                      width: '34px',
+                      height: '34px',
                       borderRadius: '50%',
                       background: item.color,
                       border: flaskColor === item.color ? '3px solid #FFFFFF' : '2px solid transparent',
                       cursor: 'pointer',
-                      boxShadow: flaskColor === item.color ? `0 0 12px ${item.color}` : 'none',
+                      boxShadow: flaskColor === item.color ? `0 0 14px ${item.color}` : 'none',
                       transition: 'transform 0.15s'
                     }}
                     title={item.name}
@@ -318,13 +262,13 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
               className="btn-game-primary"
               style={{
                 width: '100%',
-                marginTop: '16px',
-                padding: '12px',
-                fontSize: '1rem',
+                marginTop: '20px',
+                padding: '14px',
+                fontSize: '1.05rem',
                 justifyContent: 'center'
               }}
             >
-              <Play size={16} />
+              <Play size={18} />
               <span>ENTER THE LAB NOW</span>
             </button>
           </div>
@@ -332,182 +276,132 @@ export const LandingPage = ({ onStartGame, onOpenAssessment }) => {
 
       </section>
 
-      {/* Feature Cards Grid (Warm/Dark Contrast) */}
-      <section style={{ marginTop: '50px', marginBottom: '60px' }}>
-        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <span style={{ fontSize: '0.82rem', color: '#0284C7', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
-            WHY CODEXPERIMENT?
+      {/* Continue Learning Card (if player has progress) */}
+      {completedCount > 0 && (
+        <section style={{ marginBottom: '48px' }}>
+          <div className="card-cream" style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '20px',
+            border: '2px solid #00D2FF',
+            background: 'linear-gradient(135deg, #FFFFFF, #F0FDF4)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+              <div style={{
+                width: '54px',
+                height: '54px',
+                borderRadius: '16px',
+                background: '#10B981',
+                color: '#FFFFFF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '28px'
+              }}>
+                ⭐
+              </div>
+              <div>
+                <h3 style={{ fontSize: '1.25rem', color: '#0F172A', marginBottom: '2px' }}>
+                  Welcome back, {gameState.playerName}!
+                </h3>
+                <p style={{ color: '#64748B', fontSize: '0.9rem' }}>
+                  You have completed <strong>{completedCount} labs</strong> and earned <strong>{gameState.stars} stars</strong>!
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={handleStart}
+              className="btn-game-green"
+              style={{ fontSize: '1rem', padding: '12px 24px' }}
+            >
+              <span>RESUME GAME MAP ➔</span>
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* 6-World Curriculum Preview Cards */}
+      <section style={{ marginBottom: '60px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '36px' }}>
+          <span style={{ fontSize: '0.85rem', color: '#EA580C', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+            THE 6 WORLDS
           </span>
-          <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: '#0F172A', marginTop: '4px' }}>
-            Transform Coding From Confusing to Addictive
+          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', color: '#0F172A', marginTop: '6px' }}>
+            From First HTML Tag to Master Web Apps
           </h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1rem', maxWidth: '600px', margin: '8px auto 0 auto' }}>
-            Built specifically for young minds, beginner learners, and NGO community education programs.
+          <p style={{ color: '#64748B', fontSize: '1.05rem', maxWidth: '620px', margin: '8px auto 0 auto' }}>
+            Each world takes you through 4 interactive labs packed with game mechanics, live code previews, and boss milestones.
           </p>
         </div>
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-          gap: '20px'
-        }}>
-          {featureCards.map((card, idx) => (
-            <div
-              key={idx}
-              className="glass-panel-dark glass-panel-interactive"
-              style={{
-                padding: '24px',
-                borderRadius: '22px',
-                border: `1.5px solid ${card.color}44`,
-                boxShadow: `0 8px 24px rgba(0,0,0,0.35), 0 0 15px ${card.glow}`,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px'
-              }}
-            >
-              <div style={{
-                width: '52px',
-                height: '52px',
-                borderRadius: '16px',
-                background: `${card.color}22`,
-                border: `1.5px solid ${card.color}`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}>
-                {card.icon}
-              </div>
-              <h3 style={{ fontSize: '1.2rem', color: '#FFFFFF' }}>
-                {card.title}
-              </h3>
-              <p style={{ fontSize: '0.92rem', color: '#94A3B8', lineHeight: 1.5 }}>
-                {card.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 6-World Curriculum Roadmap */}
-      <section style={{ marginBottom: '60px' }}>
-        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <span style={{ fontSize: '0.82rem', color: '#EA580C', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
-            THE JOURNEY
-          </span>
-          <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: '#0F172A', marginTop: '4px' }}>
-            From First Tag to Grandmaster Developer
-          </h2>
-        </div>
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-          gap: '16px'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+          gap: '24px'
         }}>
           {worldRoadmap.map((w) => (
             <div
-              key={w.num}
-              className="glass-panel-light glass-panel-interactive"
+              key={w.id}
+              onClick={() => {
+                soundFx.playClick();
+                if (onSelectWorld) onSelectWorld(w.id);
+                else onStartGame();
+              }}
+              className="card-cream world-card"
               style={{
-                padding: '20px',
-                borderRadius: '20px',
+                cursor: 'pointer',
                 display: 'flex',
-                alignItems: 'center',
-                gap: '16px',
-                borderLeft: `5px solid ${w.color}`
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                borderLeft: `6px solid ${w.color}`,
+                minHeight: '180px'
               }}
             >
-              <div style={{
-                fontSize: '32px',
-                width: '56px',
-                height: '56px',
-                borderRadius: '16px',
-                background: `${w.color}15`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0
-              }}>
-                {w.icon}
-              </div>
               <div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: w.color, textTransform: 'uppercase' }}>
-                  WORLD 0{w.num}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: w.color, textTransform: 'uppercase' }}>
+                    WORLD 0{w.num}
+                  </span>
+                  <span style={{ fontSize: '28px' }}>{w.icon}</span>
                 </div>
-                <h4 style={{ fontSize: '1.15rem', color: '#0F172A', marginBottom: '2px' }}>
+                <h3 style={{ fontSize: '1.3rem', color: '#0F172A', marginBottom: '6px' }}>
                   {w.title}
-                </h4>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                </h3>
+                <p style={{ fontSize: '0.92rem', color: '#64748B', lineHeight: 1.5 }}>
                   {w.desc}
                 </p>
+              </div>
+
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginTop: '18px',
+                paddingTop: '12px',
+                borderTop: '1px solid rgba(15, 23, 42, 0.06)'
+              }}>
+                <span style={{ fontSize: '0.85rem', color: w.color, fontWeight: 700 }}>
+                  4 Interactive Labs
+                </span>
+                <div style={{
+                  color: w.color,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  fontWeight: 800,
+                  fontSize: '0.9rem'
+                }}>
+                  <span>Explore</span>
+                  <ArrowRight size={16} />
+                </div>
               </div>
             </div>
           ))}
         </div>
       </section>
-
-      {/* How It Works Modal */}
-      {showHowItWorks && (
-        <div className="modal-overlay" onClick={() => setShowHowItWorks(false)}>
-          <div 
-            className="glass-panel-dark animate-slide-down"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: '90%',
-              maxWidth: '560px',
-              padding: '30px 24px',
-              borderRadius: '28px',
-              border: '2px solid var(--neon-cyan)',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.8), 0 0 35px rgba(0, 210, 255, 0.4)'
-            }}
-          >
-            <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-              <div style={{ fontSize: '36px', marginBottom: '8px' }}>🤖💡</div>
-              <h3 style={{ fontSize: '1.6rem', color: '#FFFFFF', marginBottom: '6px' }}>
-                How CodeXperiment Works
-              </h3>
-              <p style={{ color: '#94A3B8', fontSize: '0.9rem' }}>
-                Dr. Byte's Quick Lab Onboarding Guide
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '24px' }}>
-              <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                <span style={{ fontSize: '20px' }}>1️⃣</span>
-                <div>
-                  <h4 style={{ color: '#00D2FF', fontSize: '1rem' }}>Pick a World on the Map</h4>
-                  <p style={{ fontSize: '0.85rem', color: '#CBD5E1' }}>Start in HTML Lab and unlock new planets as you earn stars.</p>
-                </div>
-              </div>
-              <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                <span style={{ fontSize: '20px' }}>2️⃣</span>
-                <div>
-                  <h4 style={{ color: '#FFD700', fontSize: '1rem' }}>Solve Puzzles & Mix Code</h4>
-                  <p style={{ fontSize: '0.85rem', color: '#CBD5E1' }}>Complete tag matchers, style potions, and live code experiments.</p>
-                </div>
-              </div>
-              <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                <span style={{ fontSize: '20px' }}>3️⃣</span>
-                <div>
-                  <h4 style={{ color: '#10B981', fontSize: '1rem' }}>Level Up & Earn Badges</h4>
-                  <p style={{ fontSize: '0.85rem', color: '#CBD5E1' }}>Defeat boss challenges to claim badges and top the weekly ranks!</p>
-                </div>
-              </div>
-            </div>
-
-            <button
-              onClick={() => {
-                setShowHowItWorks(false);
-                handleStart();
-              }}
-              className="btn-game-primary"
-              style={{ width: '100%', justifyContent: 'center', fontSize: '1.1rem' }}
-            >
-              <span>LET'S GO! 🚀</span>
-            </button>
-          </div>
-        </div>
-      )}
 
     </div>
   );
