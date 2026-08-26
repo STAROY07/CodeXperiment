@@ -31,9 +31,11 @@ export const Header = ({ currentView, setView }) => {
   return (
     <header className="glass-panel" style={{
       position: 'sticky',
-      top: '12px',
-      margin: '0 16px 20px 16px',
-      padding: '10px 20px',
+      top: '10px',
+      margin: '0 auto 20px auto',
+      maxWidth: '1280px',
+      width: 'calc(100% - 24px)',
+      padding: '10px 16px',
       borderRadius: '24px',
       zIndex: 50,
       border: '1.5px solid rgba(0, 210, 255, 0.25)',
@@ -44,7 +46,7 @@ export const Header = ({ currentView, setView }) => {
         alignItems: 'center',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
-        gap: '12px'
+        gap: '10px'
       }}>
         
         {/* Left: Brand Logo */}

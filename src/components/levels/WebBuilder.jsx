@@ -118,7 +118,7 @@ export const WebBuilder = ({ level, onBackToMap }) => {
       {/* Main Split IDE Workspace */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
         gap: '20px',
         marginBottom: '20px'
       }}>

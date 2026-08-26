@@ -133,7 +133,7 @@ btn.addEventListener("click", () => {
       </div>
 
       {/* Split Code & Preview */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
         
         {/* Editor */}
         <div className="glass-panel" style={{ padding: '18px', borderRadius: '20px', display: 'flex', flexDirection: 'column' }}>

@@ -43,13 +43,14 @@ export const MascotGuide = ({ message, customTip, mood = 'happy' }) => {
   return (
     <div style={{
       position: 'fixed',
-      bottom: '20px',
-      right: '24px',
+      bottom: '16px',
+      right: '16px',
       zIndex: 40,
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'flex-end',
-      pointerEvents: 'none'
+      pointerEvents: 'none',
+      maxWidth: 'calc(100vw - 32px)'
     }}>
       {/* Speech Bubble */}
       {isOpen && (
@@ -57,7 +58,7 @@ export const MascotGuide = ({ message, customTip, mood = 'happy' }) => {
           className="glass-panel animate-float"
           style={{
             pointerEvents: 'auto',
-            maxWidth: '300px',
+            maxWidth: 'min(300px, calc(100vw - 40px))',
             marginBottom: '10px',
             padding: '14px 16px',
             border: '2px solid rgba(0, 210, 255, 0.4)',

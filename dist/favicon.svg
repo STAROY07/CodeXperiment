@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <circle cx="50" cy="50" r="45" fill="#090d1a" stroke="#00d2ff" stroke-width="4"/>
-  <path d="M40 25 L40 45 L25 75 C20 85 28 92 40 92 L60 92 C72 92 80 85 75 75 L60 45 L60 25 Z" fill="#00d2ff" opacity="0.8"/>
-  <text x="50" y="80" text-anchor="middle" fill="#000000" font-family="monospace" font-weight="900" font-size="20">&lt;/&gt;</text>
-</svg>

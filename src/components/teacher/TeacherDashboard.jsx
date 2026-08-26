@@ -240,7 +240,7 @@ export const TeacherDashboard = () => {
           Individual Student Progression
         </h3>
 
-        <div style={{ overflowX: 'auto' }}>
+        <div className="responsive-table-container" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-glass)', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
